@@ -1,0 +1,1791 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
+<title>Дякуємо за замовлення!</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ═══════════════════════════════════════════════════
+   LION TEAM — THANK YOU + CROSS-SELL
+   Мобайл-фьорст · Світла тема · Аудиторія 45+
+   ═══════════════════════════════════════════════════ */
+:root{
+  --c-dark:#1C1A17;
+  --c-dark-2:#2D2A25;
+  --c-text:#3D3A34;
+  --c-muted:#7A756C;
+  --c-bg:#FAF9F7;
+  --c-card:#FFFFFF;
+  --c-border:#E7E4DE;
+  --c-border-2:#D6D3CD;
+  --c-primary:#E8730C;      /* акцент — кнопки додавання */
+  --c-primary-2:#C9610A;
+  --c-red:#DE3B2B;          /* знижки */
+  --c-red-bg:#FDEEEC;
+  --c-green:#1E9E55;        /* успіх / економія */
+  --c-green-bg:#EAF7F0;
+  --c-green-dark:#157A40;
+  --r-sm:10px;
+  --r-md:14px;
+  --r-lg:18px;
+  --shadow-card:0 1px 3px rgba(28,26,23,.06), 0 4px 14px rgba(28,26,23,.05);
+  --shadow-bar:0 -4px 24px rgba(28,26,23,.14);
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+html,body{width:100%;overflow-x:hidden}
+body{
+  font-family:'Manrope',-apple-system,'Segoe UI',Roboto,sans-serif;
+  background:var(--c-bg);
+  color:var(--c-text);
+  font-size:16px;
+  line-height:1.5;
+  -webkit-font-smoothing:antialiased;
+}
+img{display:block;max-width:100%}
+button{font-family:inherit;cursor:pointer;border:none;background:none}
+.wrap{max-width:520px;margin:0 auto;padding:0 14px}
+
+/* ═══ TIMER BAR (sticky top) ═══ */
+.timerbar{
+  position:sticky;top:0;z-index:60;
+  background:var(--c-dark);
+  color:#fff;
+  padding:9px 12px;
+}
+.timerbar__in{
+  max-width:520px;margin:0 auto;
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  flex-wrap:wrap;row-gap:2px;
+}
+.timerbar__txt{font-size:13.5px;font-weight:600;letter-spacing:.01em}
+.timerbar__txt b{color:#FFB061}
+.timerbar__clock{display:flex;gap:4px;align-items:center;flex-shrink:0}
+.timerbar__seg{
+  background:rgba(255,255,255,.12);
+  border:1px solid rgba(255,255,255,.22);
+  border-radius:6px;
+  font-size:14px;font-weight:800;
+  min-width:30px;text-align:center;
+  padding:2px 4px;
+  font-variant-numeric:tabular-nums;
+}
+.timerbar__sep{font-weight:800;opacity:.6}
+
+/* ═══ SUCCESS HEADER ═══ */
+.hero{
+  background:linear-gradient(180deg,var(--c-green-bg) 0%,var(--c-bg) 100%);
+  padding:26px 0 18px;
+  text-align:center;
+}
+.hero__check{
+  width:54px;height:54px;border-radius:50%;
+  background:var(--c-green);
+  display:flex;align-items:center;justify-content:center;
+  margin:0 auto 12px;
+  animation:pop .5s cubic-bezier(.2,1.6,.4,1) both;
+}
+.hero__check svg{width:28px;height:28px;stroke:#fff;stroke-width:3.5;fill:none;stroke-linecap:round;stroke-linejoin:round}
+@keyframes pop{from{transform:scale(0)}to{transform:scale(1)}}
+.hero__title{font-size:26px;font-weight:800;color:var(--c-dark);letter-spacing:-.01em}
+.hero__sub{font-size:16px;color:var(--c-text);margin-top:8px;line-height:1.55}
+.hero__sub b{color:var(--c-dark)}
+.hero__call{
+  display:inline-flex;align-items:center;gap:8px;
+  margin-top:12px;
+  background:var(--c-card);
+  border:1px solid var(--c-border);
+  border-radius:100px;
+  padding:8px 16px;
+  font-size:14px;font-weight:700;color:var(--c-dark);
+  box-shadow:var(--shadow-card);
+}
+.hero__call span{font-size:16px}
+
+/* ═══ HOOK BLOCK ═══ */
+.hook{
+  background:var(--c-card);
+  border:2px solid var(--c-primary);
+  border-radius:var(--r-lg);
+  padding:18px 16px;
+  margin:16px 0 6px;
+  box-shadow:var(--shadow-card);
+}
+.hook__badge{
+  display:inline-block;
+  background:var(--c-red);color:#fff;
+  font-size:12.5px;font-weight:800;letter-spacing:.04em;
+  padding:4px 10px;border-radius:6px;
+  margin-bottom:10px;
+}
+.hook__title{font-size:21px;font-weight:800;color:var(--c-dark);line-height:1.3;letter-spacing:-.01em}
+.hook__title em{font-style:normal;color:var(--c-primary)}
+.hook__list{margin-top:12px;display:flex;flex-direction:column;gap:8px}
+.hook__item{display:flex;gap:9px;font-size:15px;font-weight:600;color:var(--c-text);line-height:1.4}
+.hook__item span{flex-shrink:0}
+.hook__item b{color:var(--c-dark)}
+.hook__gifts{
+  margin-top:13px;
+  padding:12px;
+  border:1px solid #F2D6B7;
+  border-radius:12px;
+  background:linear-gradient(135deg,#FFF8EF 0%,#FFFDF9 100%);
+}
+.hook__gifts-title{
+  display:flex;align-items:center;gap:7px;
+  font-size:14px;font-weight:800;color:var(--c-dark);
+  margin-bottom:9px;
+}
+.hook__giftrow{
+  display:grid;grid-template-columns:auto 1fr;
+  align-items:center;gap:9px;
+  padding:8px 0;
+  font-size:13.5px;font-weight:650;color:var(--c-text);
+  line-height:1.35;
+}
+.hook__giftrow + .hook__giftrow{border-top:1px dashed #E9D8C5}
+.hook__giftamount{
+  min-width:68px;text-align:center;
+  background:var(--c-primary);color:#fff;
+  border-radius:999px;padding:4px 8px;
+  font-size:12.5px;font-weight:800;white-space:nowrap;
+}
+.hook__giftrow b{color:var(--c-dark)}
+.hook__giftrow--top .hook__giftamount{background:var(--c-green)}
+
+/* ═══ ORDER SUMMARY ═══ */
+.ordersum{
+  background:var(--c-card);
+  border:1px solid var(--c-border);
+  border-radius:var(--r-md);
+  padding:14px 16px;
+  margin-top:14px;
+}
+.ordersum__head{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.ordersum__title{font-size:14.5px;font-weight:800;color:var(--c-dark)}
+.ordersum__num{font-size:13px;font-weight:700;color:var(--c-muted);white-space:nowrap}
+.ordersum__list{margin-top:9px;display:flex;flex-direction:column;gap:12px}
+.ordersum__row{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--c-text)}
+.ordersum__thumb{
+  width:42px;height:42px;flex:0 0 auto;border-radius:9px;overflow:hidden;
+  background:#F1EFEB;border:1px solid var(--c-border);
+}
+.ordersum__thumb svg,.ordersum__thumb img{width:100%;height:100%;object-fit:cover}
+.ordersum__info{flex:1;min-width:0}
+.ordersum__name{display:block;font-weight:700;color:var(--c-dark);line-height:1.3}
+.ordersum__qty{display:inline-flex;align-items:center;margin-top:6px;border:1px solid var(--c-border-2);border-radius:8px;overflow:hidden;background:var(--c-bg)}
+.ordersum__qbtn{width:34px;height:30px;display:flex;align-items:center;justify-content:center;font-size:19px;font-weight:800;color:var(--c-dark)}
+.ordersum__qbtn:active{background:var(--c-border)}
+.ordersum__qbtn:disabled{opacity:.3;cursor:not-allowed}
+.ordersum__qval{min-width:48px;text-align:center;font-size:12.5px;font-weight:800;color:var(--c-dark)}
+.ordersum__price{flex:0 0 auto;font-weight:800;color:var(--c-dark);white-space:nowrap}
+.ordersum__hint{margin-top:10px;padding:9px 10px;border-radius:9px;background:#FFF7EE;color:var(--c-primary-2);font-size:12.5px;font-weight:700;line-height:1.4}
+.ordersum__total{
+  display:flex;justify-content:space-between;
+  margin-top:10px;padding-top:10px;
+  border-top:1px dashed var(--c-border-2);
+  font-size:15px;font-weight:800;color:var(--c-dark);
+}
+.ordersum__contact{
+  display:block;width:100%;margin-top:10px;
+  background:none;border:none;padding:2px 0;
+  font-size:13px;font-weight:700;color:var(--c-primary-2);
+  text-decoration:underline;text-underline-offset:2px;
+  text-align:center;
+}
+.ordersum__contact:active{color:var(--c-primary)}
+
+/* ═══ COMBO / BUNDLE ═══ */
+.combo{
+  background:linear-gradient(135deg,#FFF7EE 0%, var(--c-card) 55%);
+  border:2px solid var(--c-primary);
+  border-radius:var(--r-lg);
+  padding:16px;
+  margin-top:14px;
+  box-shadow:var(--shadow-card);
+  position:relative;
+  overflow:hidden;
+}
+.combo__badge{
+  display:inline-block;
+  background:var(--c-dark);color:#FFB061;
+  font-size:12px;font-weight:800;letter-spacing:.04em;
+  padding:4px 10px;border-radius:6px;
+}
+.combo__title{font-size:17px;font-weight:800;color:var(--c-dark);margin-top:9px;line-height:1.3}
+.combo__items{margin-top:11px;display:flex;align-items:center;gap:8px}
+.combo__thumb{
+  width:52px;height:52px;flex:0 0 auto;border-radius:10px;overflow:hidden;
+  background:#F1EFEB;border:1px solid var(--c-border);
+}
+.combo__thumb svg,.combo__thumb img{width:100%;height:100%;object-fit:cover}
+.combo__plus{font-size:18px;font-weight:800;color:var(--c-muted);flex:0 0 auto}
+.combo__names{flex:1;min-width:0;font-size:13.5px;font-weight:700;color:var(--c-text);line-height:1.35}
+.combo__pricerow{display:flex;align-items:baseline;gap:10px;margin-top:12px}
+.combo__add{
+  margin-top:12px;width:100%;
+  background:var(--c-primary);color:#fff;
+  border-radius:var(--r-sm);
+  font-size:16px;font-weight:800;
+  min-height:50px;
+  box-shadow:0 3px 10px rgba(232,115,12,.28);
+}
+.combo__qty{
+  margin-top:12px;display:none;
+  align-items:stretch;
+  border:2px solid var(--c-green);
+  border-radius:var(--r-sm);
+  overflow:hidden;
+  background:var(--c-green-bg);
+  min-height:50px;
+}
+.combo.added .combo__qty{display:flex}
+.combo.added .combo__add{display:none}
+.combo__qbtn{
+  flex:0 0 56px;
+  font-size:24px;font-weight:800;color:var(--c-green-dark);
+  display:flex;align-items:center;justify-content:center;
+}
+.combo__qbtn:active{background:rgba(30,158,85,.15)}
+.combo__qval{
+  flex:1;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  font-size:15px;font-weight:800;color:var(--c-green-dark);
+  line-height:1.15;
+}
+.combo__qval small{font-size:11.5px;font-weight:700;opacity:.75}
+.combo.added{border-color:var(--c-green)}
+.combo.added .combo__add{background:var(--c-green);box-shadow:none}
+
+/* ═══ SHOW MORE ═══ */
+.showmore{
+  width:100%;
+  margin-top:4px;
+  background:#FFF7EE;
+  border:2px solid var(--c-primary);
+  border-radius:var(--r-md);
+  padding:14px;
+  font-size:15.5px;font-weight:800;color:var(--c-primary-2);
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  transition:transform .1s, background .2s;
+}
+.showmore__count{
+  background:var(--c-primary);color:#fff;
+  font-size:13px;font-weight:800;
+  min-width:22px;height:22px;padding:0 6px;
+  border-radius:11px;
+  display:flex;align-items:center;justify-content:center;
+}
+.showmore__arrow{font-size:14px;transition:transform .2s}
+.showmore:active{transform:scale(.98);background:#FFEEDC}
+.pcard--hidden{display:none}
+.empty-state{
+  text-align:center;
+  padding:26px 16px;
+  color:var(--c-muted);
+  font-size:14.5px;font-weight:600;
+  background:var(--c-card);
+  border:1px dashed var(--c-border-2);
+  border-radius:var(--r-md);
+}
+
+/* ═══ STOCK / SCARCITY ═══ */
+.pcard__stock{
+  font-size:13px;font-weight:700;color:var(--c-primary-2);
+  margin-top:6px;display:flex;align-items:center;gap:5px;
+}
+.pcard__stock b{color:var(--c-red)}
+
+/* ═══ TRUST ROW (near sticky CTA) ═══ */
+.trustrow{
+  max-width:520px;margin:0 auto;
+  display:flex;align-items:center;justify-content:center;gap:14px;
+  padding-bottom:8px;
+  font-size:12px;font-weight:700;color:rgba(255,255,255,.8);
+  flex-wrap:wrap;text-align:center;
+}
+.trustrow span{display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
+
+/* ═══ INLINE ERROR BANNER ═══ */
+.parcel__err{
+  display:none;
+  max-width:520px;margin:0 auto 8px;
+  background:var(--c-red-bg);
+  border:1px solid rgba(222,59,43,.3);
+  color:var(--c-red);
+  font-size:13px;font-weight:700;
+  padding:9px 12px;border-radius:var(--r-sm);
+  text-align:center;
+}
+.parcel__err.show{display:block}
+
+/* ═══ SECTION LABEL ═══ */
+.sec-head{
+  display:flex;align-items:baseline;justify-content:space-between;
+  margin:22px 0 12px;
+}
+.sec-head__title{font-size:19px;font-weight:800;color:var(--c-dark)}
+.sec-head__hint{font-size:13px;font-weight:600;color:var(--c-muted)}
+
+/* ═══ PRODUCT CARD ═══ */
+.plist{display:flex;flex-direction:column;gap:14px}
+.pcard{
+  background:var(--c-card);
+  border:1px solid var(--c-border);
+  border-radius:var(--r-lg);
+  overflow:hidden;
+  box-shadow:var(--shadow-card);
+  transition:border-color .25s, box-shadow .25s;
+}
+.pcard.added{border-color:var(--c-green);box-shadow:0 0 0 1px var(--c-green), var(--shadow-card)}
+@keyframes addPulse{
+  0%{box-shadow:0 0 0 0 rgba(30,158,85,.28)}
+  100%{box-shadow:0 0 0 9px rgba(30,158,85,0)}
+}
+.pcard.just-added,.combo.just-added{animation:addPulse .8s cubic-bezier(.25,.8,.25,1)}
+
+/* one product image */
+.pcard__media{position:relative;width:100%;aspect-ratio:4/5!important;background:#F1EFEB;overflow:hidden}
+.pcard__image{position:absolute;inset:0;width:100%;height:100%;overflow:hidden}
+.pcard__image img,.pcard__image svg{display:block;width:100%;height:100%;object-fit:cover}
+.pcard__disc{
+  position:absolute;top:12px;left:12px;
+  background:var(--c-red);color:#fff;
+  font-size:15px;font-weight:800;
+  padding:5px 11px;border-radius:8px;
+  box-shadow:0 2px 8px rgba(222,59,43,.35);
+}
+.pcard__flag{
+  position:absolute;top:12px;right:12px;
+  background:var(--c-dark);color:#FFB061;
+  font-size:12px;font-weight:800;letter-spacing:.05em;
+  padding:5px 10px;border-radius:8px;
+}
+.pcard__flag--green{background:var(--c-green);color:#fff}
+
+/* body */
+.pcard__body{padding:14px 14px 16px}
+.pcard__name{font-size:17.5px;font-weight:800;color:var(--c-dark);line-height:1.3}
+.pcard__benefit{font-size:14.5px;color:var(--c-muted);margin-top:4px;line-height:1.45}
+.pcard__social{display:flex;align-items:center;gap:6px;margin-top:7px;font-size:13px;font-weight:700;color:var(--c-text);flex-wrap:wrap;row-gap:4px}
+.pcard__social .stars{color:#E8A80C;letter-spacing:-1px}
+.pcard__social .cnt{color:var(--c-muted);font-weight:600}
+.pcard__social .sep{color:var(--c-border-2)}
+.pcard__social .buy{display:inline-flex;align-items:center;color:var(--c-green-dark);font-weight:800;font-size:14px;background:var(--c-green-bg);padding:2px 7px;border-radius:999px;white-space:nowrap}
+.pcard--top{border-color:var(--c-primary);box-shadow:0 0 0 1px var(--c-primary), var(--shadow-card)}
+.pcard__pick{
+  display:flex;align-items:center;gap:6px;
+  background:var(--c-primary);color:#fff;
+  font-size:12px;font-weight:800;letter-spacing:.03em;
+  padding:7px 14px;
+}
+.pcard__pricerow{
+  display:flex;align-items:baseline;gap:10px;
+  margin-top:11px;
+}
+.pcard__price{font-size:27px;font-weight:800;color:var(--c-dark);letter-spacing:-.01em}
+.pcard__price small{font-size:17px;font-weight:700}
+.pcard__old{font-size:16px;font-weight:600;color:var(--c-muted);text-decoration:line-through}
+.pcard__save{
+  margin-left:auto;
+  font-size:13px;font-weight:800;color:var(--c-green-dark);
+  background:var(--c-green-bg);
+  padding:4px 9px;border-radius:7px;
+  white-space:nowrap;
+}
+.pcard__actions{display:flex;gap:9px;margin-top:13px}
+.pcard__more{
+  flex:0 0 auto;
+  border:none;
+  padding:0 10px 0 0;
+  font-size:14px;font-weight:700;color:var(--c-muted);
+  min-height:50px;
+  background:transparent;
+  text-decoration:underline;
+  text-decoration-color:var(--c-border-2);
+  text-underline-offset:3px;
+}
+.pcard__more:active{color:var(--c-text)}
+.pcard__add{
+  flex:1;
+  background:var(--c-primary);
+  color:#fff;
+  border-radius:var(--r-sm);
+  font-size:16.5px;font-weight:800;
+  min-height:50px;
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  box-shadow:0 3px 10px rgba(232,115,12,.28);
+  transition:transform .1s, background .2s;
+}
+.pcard__add:active{transform:scale(.98)}
+/* qty stepper (замінює кнопку після додавання) */
+.pcard__qty{
+  flex:1;display:none;
+  align-items:stretch;
+  border:2px solid var(--c-green);
+  border-radius:var(--r-sm);
+  overflow:hidden;
+  background:var(--c-green-bg);
+  min-height:50px;
+}
+.pcard.added .pcard__qty{display:flex}
+.pcard.added .pcard__add{display:none}
+.pcard__qbtn{
+  flex:0 0 52px;
+  font-size:24px;font-weight:800;color:var(--c-green-dark);
+  display:flex;align-items:center;justify-content:center;
+}
+.pcard__qbtn:active{background:rgba(30,158,85,.15)}
+.pcard__qval{
+  flex:1;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  font-size:15px;font-weight:800;color:var(--c-green-dark);
+  line-height:1.15;
+}
+.pcard__qval small{font-size:11.5px;font-weight:700;opacity:.75}
+
+/* ═══ COMPACT GIFT PROGRESS — тільки під сумою, не під кнопкою ═══ */
+.giftbar{
+  grid-area:gift;
+  width:100%;max-width:none;
+  margin:5px 0 0;
+  padding-top:5px;
+  border-top:1px solid rgba(255,255,255,.10);
+}
+.giftbar__in{display:block;width:100%}
+.giftbar__ic{display:none}
+.giftbar__body{width:100%;min-width:0}
+.giftbar__txt{
+  font-size:10.2px;font-weight:700;
+  color:rgba(255,255,255,.9);
+  line-height:1.25;
+  white-space:normal;
+  overflow:visible;
+  text-overflow:clip;
+  overflow-wrap:normal;
+  word-break:normal;
+  hyphens:auto;
+}
+.giftbar__txt b{color:#FFB061}
+.giftbar__track{
+  position:relative;
+  margin-top:4px;height:4px;border-radius:2px;
+  background:rgba(255,255,255,.16);overflow:visible;
+}
+.giftbar__fill{
+  height:100%;border-radius:2px;
+  background:linear-gradient(90deg,var(--c-primary),#F0A35D);
+  width:0%;transition:width .35s ease;
+  overflow:hidden;
+}
+.giftbar--t1 .giftbar__fill,.giftbar--t2 .giftbar__fill{background:#5BD394}
+.giftbar__tick{
+  position:absolute;top:50%;
+  width:8px;height:8px;border-radius:50%;
+  background:var(--c-dark);border:1.5px solid rgba(255,255,255,.32);
+  transform:translate(-50%,-50%);
+  font-size:0;
+  transition:border-color .25s, background .25s;
+}
+#giftTick2{transform:translate(-100%,-50%)}
+.giftbar__tick.on{border-color:#5BD394;background:#5BD394}
+.giftbar__tiers{display:none}
+
+/* ═══ STICKY PARCEL BAR ═══ */
+.parcel{
+  position:fixed;
+  left:-1px;right:-1px;bottom:-1px;
+  width:auto;z-index:70;
+  margin:0;border-radius:0;
+  background:var(--c-dark);
+  box-shadow:var(--shadow-bar);
+  transform:translate3d(0,110%,0);
+  transition:transform .4s cubic-bezier(.25,.8,.25,1);
+  padding:10px max(10px,env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left));
+}
+.parcel.show{transform:translate3d(0,0,0)}
+.parcel__in{
+  width:100%;max-width:520px;margin:0 auto;
+  display:grid;
+  grid-template-columns:minmax(0,1fr) auto;
+  grid-template-areas:
+    "info btn"
+    "gift gift";
+  align-items:center;
+  column-gap:10px;
+  row-gap:6px;
+}
+.parcel__info{grid-area:info;min-width:0;color:#fff}
+.parcel__count{font-size:11.5px;font-weight:700;color:rgba(255,255,255,.65);line-height:1.25}
+.parcel__sumrow{display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-width:0;max-width:100%}
+.parcel__sum{display:inline-flex;align-items:baseline;flex:0 0 auto;white-space:nowrap;line-height:1;font-size:clamp(20px,5.8vw,23px);font-weight:800;font-variant-numeric:tabular-nums}
+.parcel__save{display:block;min-width:0;font-size:10.5px;line-height:1.2;font-weight:700;color:#5BD394;white-space:normal;overflow-wrap:anywhere}
+.parcel__btn{
+  grid-area:btn;
+  align-self:stretch;
+  width:clamp(114px,32vw,154px);
+  min-height:54px;
+  flex:0 0 auto;
+  background:var(--c-primary);
+  color:#fff;
+  border-radius:var(--r-sm);
+  font-size:14.5px;font-weight:800;line-height:1.18;
+  padding:10px 12px;
+  box-shadow:0 3px 12px rgba(232,115,12,.4);
+  transition:transform .1s;
+  position:relative;
+}
+.parcel__btn .txt{display:block;word-break:break-word}
+.parcel__btn:active{transform:scale(.97)}
+.parcel__btn .spin{
+  display:none;
+  width:18px;height:18px;
+  border:2.5px solid rgba(255,255,255,.4);
+  border-top-color:#fff;
+  border-radius:50%;
+  animation:rot .7s linear infinite;
+  margin:0 auto;
+}
+.parcel__btn.loading .spin{display:block}
+.parcel__btn.loading .txt{display:none}
+@keyframes rot{to{transform:rotate(360deg)}}
+
+/* ═══ SUCCESS OVERLAY (після підтвердження) ═══ */
+.done{
+  position:fixed;inset:0;z-index:90;
+  background:rgba(28,26,23,.55);
+  display:none;
+  align-items:flex-end;justify-content:center;
+  backdrop-filter:blur(2px);
+}
+.done.show{display:flex}
+.done__card{
+  background:var(--c-card);
+  border-radius:var(--r-lg) var(--r-lg) 0 0;
+  padding:28px 20px calc(28px + env(safe-area-inset-bottom));
+  max-width:520px;width:100%;
+  text-align:center;
+  animation:up .4s cubic-bezier(.25,.8,.25,1) both;
+}
+@keyframes up{from{transform:translateY(60px);opacity:0}to{transform:translateY(0);opacity:1}}
+.done__icon{
+  width:58px;height:58px;border-radius:50%;
+  background:var(--c-green);
+  display:flex;align-items:center;justify-content:center;
+  margin:0 auto 14px;
+}
+.done__icon svg{width:30px;height:30px;stroke:#fff;stroke-width:3.5;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.done__title{font-size:22px;font-weight:800;color:var(--c-dark)}
+.done__text{font-size:15.5px;color:var(--c-text);margin-top:8px;line-height:1.55}
+.done__text b{color:var(--c-dark)}
+.done__ok{
+  margin-top:18px;width:100%;
+  background:var(--c-dark);color:#fff;
+  border-radius:var(--r-sm);
+  font-size:16px;font-weight:800;
+  min-height:52px;
+}
+
+/* ═══ BOTTOM SHEET "ДЕТАЛЬНІШЕ" ═══ */
+.sheet{
+  position:fixed;inset:0;z-index:80;
+  background:rgba(28,26,23,.55);
+  display:none;
+  align-items:flex-end;justify-content:center;
+  transition:background-color .28s ease;
+}
+.sheet.show{display:flex}
+.sheet--closing{background-color:rgba(28,26,23,0)}
+.sheet__card{
+  background:var(--c-card);
+  border-radius:var(--r-lg) var(--r-lg) 0 0;
+  max-width:520px;width:100%;
+  max-height:82vh;
+  overflow-y:auto;
+  padding:10px 18px calc(22px + env(safe-area-inset-bottom));
+  animation:up .35s cubic-bezier(.25,.8,.25,1) both;
+  transition:transform .32s cubic-bezier(.25,.8,.25,1);
+}
+.sheet__grab{
+  width:40px;height:4px;border-radius:2px;
+  background:var(--c-border-2);
+  margin:4px auto 14px;
+  cursor:grab;
+}
+.sheet__name{font-size:20px;font-weight:800;color:var(--c-dark);padding-right:36px;line-height:1.3}
+.sheet__close{
+  position:absolute;
+  width:34px;height:34px;border-radius:50%;
+  background:var(--c-bg);
+  color:var(--c-muted);
+  line-height:1;
+  display:flex;align-items:center;justify-content:center;
+}
+.sheet__close svg{width:16px;height:16px;stroke:currentColor;stroke-width:2.3;fill:none;stroke-linecap:round}
+.sheet__head{position:relative}
+.sheet__head .sheet__close{top:0;right:0}
+.sheet__media{
+  margin-top:10px;
+  border-radius:var(--r-md);
+  overflow:hidden;
+  aspect-ratio:4/3!important;
+}
+.sheet__desc{font-size:15.5px;line-height:1.6;color:var(--c-text);margin-top:12px}
+.sheet__feats{margin-top:14px;display:flex;flex-direction:column;gap:8px}
+.sheet__feat{display:flex;gap:9px;font-size:15px;font-weight:600;line-height:1.4}
+.sheet__feat span{color:var(--c-green);flex-shrink:0;font-weight:800}
+.sheet__pricerow{
+  display:flex;align-items:baseline;gap:10px;
+  margin-top:16px;padding-top:14px;
+  border-top:1px solid var(--c-border);
+}
+.sheet__add{
+  margin-top:14px;width:100%;
+  background:var(--c-primary);color:#fff;
+  border-radius:var(--r-sm);
+  font-size:17px;font-weight:800;
+  min-height:54px;
+  box-shadow:0 3px 10px rgba(232,115,12,.28);
+}
+
+/* ═══ SOCIALS ═══ */
+.socials{
+  background:var(--c-card);
+  border:1px solid var(--c-border);
+  border-radius:var(--r-lg);
+  padding:18px 16px;
+  margin-top:26px;
+  text-align:center;
+}
+.socials__title{font-size:17px;font-weight:800;color:var(--c-dark)}
+.socials__sub{font-size:14px;color:var(--c-muted);margin-top:4px}
+.socials__row{display:flex;gap:10px;margin-top:14px}
+.socials__btn{
+  flex:1;
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  border-radius:var(--r-sm);
+  min-height:50px;
+  font-size:15.5px;font-weight:800;color:#fff;
+  text-decoration:none;
+}
+.socials__btn svg{width:20px;height:20px;fill:currentColor}
+.socials__btn--tg{background:linear-gradient(135deg,#2AA5E0,#1B7DC4)}
+.socials__btn--vb{background:linear-gradient(135deg,#8E5BC8,#6F3FA8)}
+
+/* ═══ FOOTER ═══ */
+.footer{
+  text-align:center;
+  padding:26px 16px 220px;
+  font-size:13px;color:var(--c-muted);
+  line-height:1.7;
+}
+.footer a{color:var(--c-muted)}
+
+/* ═══ АДАПТИВНІСТЬ: 320 / 360 / 375 / 390 / 412 / 430 px ═══ */
+:root{
+  --page-pad:clamp(10px,3.6vw,16px);
+}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{min-width:280px}
+.wrap{width:100%;padding-left:var(--page-pad);padding-right:var(--page-pad)}
+.timerbar__in,.parcel__in,.trustrow{width:100%}
+button,a{min-width:0}
+.hero__title,.hook__title,.pcard__name,.combo__title,.sheet__name{overflow-wrap:anywhere}
+
+/* Базове мобільне компонування */
+.timerbar{
+  padding:8px max(var(--page-pad),env(safe-area-inset-right)) 8px max(var(--page-pad),env(safe-area-inset-left));
+  padding-top:calc(8px + env(safe-area-inset-top));
+}
+.timerbar__in{gap:6px 8px}
+.timerbar__txt{text-align:center;line-height:1.25}
+.hero{padding:clamp(18px,5vw,26px) 0 clamp(14px,4vw,18px)}
+.hero__title{font-size:clamp(23px,6.3vw,28px);line-height:1.18}
+.hero__sub{font-size:clamp(14px,4vw,16px)}
+.hero__call{max-width:100%;justify-content:center}
+.hook,.combo,.ordersum,.socials{width:100%}
+.hook{padding:clamp(14px,4vw,18px) clamp(12px,3.8vw,16px)}
+.hook__title{font-size:clamp(18px,5.2vw,21px)}
+.hook__item{font-size:clamp(13.5px,3.8vw,15px)}
+.hook__giftrow{min-width:0}
+.hook__giftrow > *{min-width:0}
+.ordersum__head{flex-wrap:wrap;row-gap:2px}
+.ordersum__row{
+  display:grid;
+  grid-template-columns:42px minmax(0,1fr) auto;
+  align-items:center;
+}
+.ordersum__info{min-width:0}
+.ordersum__name{overflow-wrap:anywhere}
+.ordersum__price{justify-self:end;font-variant-numeric:tabular-nums}
+.ordersum__total{gap:10px;align-items:flex-start}
+.ordersum__total span:last-child{white-space:nowrap}
+.combo__items{min-width:0}
+.combo__names{overflow-wrap:anywhere}
+.combo__pricerow,.pcard__pricerow,.sheet__pricerow{
+  flex-wrap:wrap;
+  row-gap:6px;
+}
+.combo__pricerow .pcard__save,.sheet__pricerow .pcard__save{margin-left:0}
+.sec-head{gap:8px;flex-wrap:wrap;align-items:flex-end}
+.sec-head__title{font-size:clamp(17px,4.8vw,19px)}
+.sec-head__hint{margin-left:auto;text-align:right}
+.pcard{width:100%}
+.pcard__media{width:100%;aspect-ratio:4/5!important}
+.pcard__image{position:absolute;inset:0}
+.pcard__image img,.pcard__image svg{width:100%;height:100%;object-fit:cover}
+.pcard__body{padding:clamp(12px,3.6vw,14px) clamp(12px,3.6vw,14px) clamp(14px,4vw,16px)}
+.pcard__name{font-size:clamp(16px,4.5vw,17.5px)}
+.pcard__benefit{font-size:clamp(13.5px,3.8vw,14.5px)}
+.pcard__social{min-width:0}
+.pcard__social .buy{max-width:100%;white-space:normal;line-height:1.25}
+.pcard__pricerow{align-items:center}
+.pcard__price{font-size:clamp(24px,7vw,27px);white-space:nowrap}
+.pcard__old{font-size:clamp(14px,4vw,16px);white-space:nowrap}
+.pcard__save{margin-left:auto;max-width:100%;white-space:normal;text-align:center;line-height:1.2}
+.pcard__actions{min-width:0}
+.pcard__more{flex:0 1 auto;white-space:nowrap}
+.pcard__add,.pcard__qty{min-width:0}
+.pcard__add{padding-left:10px;padding-right:10px}
+.pcard__qbtn{flex-basis:clamp(44px,13vw,52px)}
+.showmore{min-height:48px}
+.socials__btn{min-width:0}
+.sheet__card{
+  max-height:min(92dvh,760px);
+  overscroll-behavior:contain;
+  padding-left:max(14px,env(safe-area-inset-left));
+  padding-right:max(14px,env(safe-area-inset-right));
+}
+.sheet__media{aspect-ratio:4/5!important}
+.footer{padding-bottom:calc(210px + env(safe-area-inset-bottom))}
+.parcel{
+  left:0;right:0;bottom:0;
+  padding-left:max(var(--page-pad),env(safe-area-inset-left));
+  padding-right:max(var(--page-pad),env(safe-area-inset-right));
+  padding-bottom:calc(8px + env(safe-area-inset-bottom));
+}
+.parcel__in{grid-template-columns:minmax(0,1fr) clamp(112px,34vw,154px)}
+.parcel__btn{width:100%;min-width:0}
+.parcel__sum{max-width:100%}
+.giftbar__txt{overflow-wrap:anywhere}
+
+/* 390–479 px: просторі телефони */
+@media (min-width:390px) and (max-width:479px){
+  .wrap{padding-left:14px;padding-right:14px}
+  .hook,.combo{padding-left:16px;padding-right:16px}
+  .parcel__in{column-gap:12px}
+  .parcel__btn{font-size:14.5px}
+}
+
+/* 361–389 px: стандартні телефони */
+@media (min-width:361px) and (max-width:389px){
+  .timerbar__txt{font-size:13px}
+  .hook__giftamount{min-width:64px}
+  .combo__thumb{width:48px;height:48px}
+  .pcard__save{font-size:12.5px}
+  .parcel__in{column-gap:9px}
+  .parcel__btn{font-size:13.5px;padding:9px 9px}
+}
+
+/* 320–360 px: вузькі телефони */
+@media (max-width:360px){
+  :root{--page-pad:10px}
+  .timerbar{padding-left:8px;padding-right:8px}
+  .timerbar__in{gap:4px 6px}
+  .timerbar__txt{font-size:12px;letter-spacing:0}
+  .timerbar__seg{font-size:12.5px;min-width:27px;padding:2px 3px}
+  .hero__check{width:48px;height:48px;margin-bottom:9px}
+  .hero__check svg{width:25px;height:25px}
+  .hero__call{font-size:13px;padding:7px 12px}
+  .ordersum,.combo,.hook,.socials{border-radius:14px}
+  .ordersum{padding:12px}
+  .ordersum__row{
+    grid-template-columns:38px minmax(0,1fr);
+    align-items:start;
+    gap:8px;
+  }
+  .ordersum__thumb{width:38px;height:38px}
+  .ordersum__price{grid-column:2;justify-self:end;margin-top:2px;font-size:13px}
+  .ordersum__qbtn{width:31px;height:29px}
+  .ordersum__qval{min-width:43px}
+  .ordersum__hint{font-size:11.8px}
+  .hook{padding:13px 12px}
+  .hook__badge{font-size:11px;padding:4px 8px}
+  .hook__gifts{padding:10px}
+  .hook__giftrow{grid-template-columns:1fr;gap:5px;padding:7px 0}
+  .hook__giftamount{justify-self:start;min-width:0}
+  .combo{padding:13px 12px}
+  .combo__badge{font-size:10.5px}
+  .combo__items{gap:6px}
+  .combo__thumb{width:43px;height:43px;border-radius:8px}
+  .combo__plus{font-size:15px}
+  .combo__names{font-size:12.5px}
+  .combo__add{font-size:14.5px}
+  .combo__qbtn{flex-basis:48px}
+  .sec-head__hint{font-size:11.5px}
+  .pcard__disc{top:9px;left:9px;font-size:13px;padding:4px 9px}
+  .pcard__flag{top:9px;right:9px;font-size:10px;padding:4px 7px}
+  .pcard__pick{font-size:10.5px;padding:6px 10px;line-height:1.25}
+  .pcard__social{font-size:11.5px;gap:4px}
+  .pcard__social .buy{font-size:12px;padding:2px 6px}
+  .pcard__pricerow{gap:6px 8px}
+  .pcard__save{margin-left:0;font-size:11.5px;padding:3px 7px}
+  .pcard__actions{display:grid;grid-template-columns:minmax(76px,auto) minmax(0,1fr);gap:7px}
+  .pcard__more{padding-right:3px;font-size:12.5px;min-height:48px}
+  .pcard__add{font-size:14px;min-height:48px;gap:5px}
+  .pcard__qty{min-height:48px}
+  .pcard__qbtn{flex-basis:42px;font-size:22px}
+  .socials__row{gap:7px}
+  .socials__btn{font-size:13.5px;gap:5px}
+  .parcel__in{
+    grid-template-columns:minmax(0,1fr) 112px;
+    column-gap:8px;
+    row-gap:5px;
+  }
+  .parcel__btn{min-height:50px;padding:8px 7px;font-size:12.5px}
+  .parcel__count{font-size:10.2px}
+  .parcel__sum{font-size:19px}
+  .parcel__save{font-size:9.4px}
+  .giftbar__txt{font-size:9.2px;line-height:1.2}
+}
+
+/* Дуже вузькі екрани 280–319 px */
+@media (max-width:319px){
+  .timerbar__txt{width:100%}
+  .hero__sub br{display:none}
+  .ordersum__head{display:block}
+  .ordersum__num{display:block;margin-top:2px;white-space:normal}
+  .combo__items{display:grid;grid-template-columns:40px 12px 40px;align-items:center}
+  .combo__names{grid-column:1/-1;margin-top:4px}
+  .pcard__actions{grid-template-columns:1fr}
+  .pcard__more{min-height:38px;padding:0;text-align:left}
+  .parcel__in{
+    grid-template-columns:minmax(0,1fr) 102px;
+    column-gap:6px;
+  }
+  .parcel__btn{font-size:11.5px;padding:7px 5px}
+}
+
+/* Невисокі екрани / горизонтальна орієнтація */
+@media (max-height:650px) and (orientation:landscape){
+  .timerbar{position:relative}
+  .hero{padding:14px 0 12px}
+  .hero__check{width:44px;height:44px;margin-bottom:7px}
+  .parcel{padding-top:7px;padding-bottom:calc(6px + env(safe-area-inset-bottom))}
+  .parcel__btn{min-height:46px}
+  .giftbar{margin-top:3px;padding-top:4px}
+  .sheet__card{max-height:96dvh}
+}
+
+/* Планшети й ширші екрани: контент не розтягуємо надмірно */
+@media(min-width:640px){
+  .hero__title{font-size:30px}
+  .wrap,.timerbar__in,.parcel__in,.trustrow{max-width:540px}
+}
+@media(prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+
+<!-- ═══ ТАЙМЕР ПЕРСОНАЛЬНОЇ ЗНИЖКИ ═══ -->
+<div class="timerbar" id="timerbar">
+  <div class="timerbar__in">
+    <span class="timerbar__txt">🎁 Знижка до <b>−70%</b> для вашої посилки:</span>
+    <span class="timerbar__clock">
+      <span class="timerbar__seg" id="tMin">10</span>
+      <span class="timerbar__sep">:</span>
+      <span class="timerbar__seg" id="tSec">00</span>
+    </span>
+  </div>
+</div>
+
+<!-- ═══ ПІДТВЕРДЖЕННЯ ЗАМОВЛЕННЯ ═══ -->
+<div class="hero">
+  <div class="wrap">
+    <div class="hero__check"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></div>
+    <h1 class="hero__title">Дякуємо! Замовлення прийнято</h1>
+    <p class="hero__sub">Менеджер зателефонує протягом <b>15 хвилин</b><br>і підтвердить деталі доставки.</p>
+    <div class="hero__call"><span>📞</span> Тримайте телефон поруч</div>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <!-- ═══ РЕЗЮМЕ ЗАМОВЛЕННЯ (підставляється бекендом через window.LT_ORDER) ═══ -->
+  <div class="ordersum" id="ordersum" style="display:none">
+    <div class="ordersum__head">
+      <span class="ordersum__title">Ваше замовлення</span>
+      <span class="ordersum__num" id="orderNum"></span>
+    </div>
+    <div class="ordersum__list" id="orderList"></div>
+    <div class="ordersum__hint">Потрібно ще кілька? Збільште кількість — додаткові одиниці приїдуть у цій самій посилці.</div>
+    <div class="ordersum__total"><span id="orderTotalLabel">Разом</span><span id="orderTotal"></span></div>
+    <button class="ordersum__contact" id="orderContact" type="button">Це не так? Зв'яжіться з менеджером</button>
+  </div>
+
+  <!-- ═══ HOOK: ЧОМУ ДОДАТИ ЗАРАЗ ═══ -->
+  <div class="hook">
+    <span class="hook__badge">ТІЛЬКИ НА ЦІЙ СТОРІНЦІ</span>
+    <div class="hook__title">Поки збираємо посилку — додайте ще товар <em>без доплати за доставку</em></div>
+    <div class="hook__list">
+      <div class="hook__item"><span>📦</span><div>Приїдуть <b>в одній посилці</b> з вашим замовленням</div></div>
+      <div class="hook__item"><span>💳</span><div>Оплата <b>при отриманні</b>, як і за замовлення</div></div>
+      <div class="hook__item"><span>👆</span><div>Без форм і дзвінків — <b>один дотик</b>, і товар у посилці</div></div>
+    </div>
+    <div class="hook__gifts">
+      <div class="hook__gifts-title">🎁 Ще більше вигоди за докупівлю</div>
+      <div class="hook__giftrow">
+        <span class="hook__giftamount">від 500 ₴</span>
+        <div><b>Мікрофібра</b> — у подарунок до посилки</div>
+      </div>
+      <div class="hook__giftrow hook__giftrow--top">
+        <span class="hook__giftamount">від 1000 ₴</span>
+        <div><b>Ще й спрей від пожовтіння</b> — отримуєте обидва подарунки</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ КОМБО-ПРОПОЗИЦІЯ (набір із вигіднішою ціною) ═══ -->
+  <div class="combo" id="combo">
+    <span class="combo__badge">НАБІР — ВИГІДНІШЕ РАЗОМ</span>
+    <div class="combo__title" id="comboTitle">Візьміть комплектом — дешевше, ніж окремо</div>
+    <div class="combo__items" id="comboItems"></div>
+    <div class="combo__pricerow">
+      <span class="pcard__price" id="comboPrice"></span>
+      <span class="pcard__old" id="comboOld"></span>
+      <span class="pcard__save" id="comboSave"></span>
+    </div>
+    <button class="combo__add" id="comboAdd" type="button">➕ Додати набір</button>
+    <div class="combo__qty">
+      <button class="combo__qbtn" type="button" id="comboMinus" aria-label="Зменшити кількість наборів">−</button>
+      <div class="combo__qval"><span id="comboQtyVal">1 набір</span><small>у посилці ✓</small></div>
+      <button class="combo__qbtn" type="button" id="comboPlus" aria-label="Збільшити кількість наборів">+</button>
+    </div>
+  </div>
+
+  <!-- ═══ ТОВАРИ ═══ -->
+  <div class="sec-head">
+    <div class="sec-head__title">Оберіть свої товари</div>
+    <div class="sec-head__hint" id="stockHint">Знижки діють зараз</div>
+  </div>
+
+  <div class="plist" id="plist"><!-- рендер з JS --></div>
+  <button class="showmore" id="showMoreBtn" type="button" style="display:none">
+    <span>Показати ще</span>
+    <span class="showmore__count" id="showMoreCount"></span>
+    <span id="showMoreWord"></span>
+    <span class="showmore__arrow">↓</span>
+  </button>
+
+  <!-- ═══ СОЦМЕРЕЖІ (другорядне) ═══ -->
+  <div class="socials">
+    <div class="socials__title">Акції та новинки — в наших каналах</div>
+    <div class="socials__sub">Підпишіться, щоб не пропустити знижки</div>
+    <div class="socials__row">
+      <a class="socials__btn socials__btn--tg" href="#" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24"><path d="M21.9 3.2 1.7 11c-.6.2-.6 1 0 1.2l5 1.6 1.9 6c.2.6.9.7 1.3.3l2.8-2.6 5.2 3.8c.5.4 1.2.1 1.3-.5l3-16.5c.1-.7-.5-1.3-1.3-1.1zM8.5 13.5l9.7-6.1c.2-.1.4.1.2.3l-8 7.4-.3 3-1.6-4.6z"/></svg>
+        Telegram
+      </a>
+      <a class="socials__btn socials__btn--vb" href="#" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24"><path d="M12 0C5.8 0 1.2 4.5 1.2 10.4c0 3.1 1.3 5.9 3.4 7.9l-.8 4.1 4.2-1.3c1.3.6 2.8.9 4 .9C17.8 22 22 17.5 22 11.6 22 5.6 17.6 0 12 0zm5.5 14.8c-.2.7-1.4 1.3-2 1.4-.5.1-1.2.1-3.9-.8-3.4-1.3-5.6-4.8-5.8-5-.2-.2-1.3-1.7-1.3-3.3 0-1.6.8-2.3 1.1-2.6.3-.3.6-.4.8-.4h.6c.2 0 .5.1.7.5.3.6.9 2.1 1 2.3.1.2.1.4 0 .5-.1.2-.2.3-.3.5-.1.1-.3.3-.4.5-.1.1-.3.3-.1.6.2.3.8 1.3 1.6 2.1 1.1 1 2.1 1.4 2.4 1.5.3.2.5.1.7-.1.2-.2.8-1 1-1.3.2-.3.5-.3.7-.2.3.1 1.8.9 2.2 1 .3.2.5.2.6.4.1.1.1.8-.2 1.5z"/></svg>
+        Viber
+      </a>
+    </div>
+  </div>
+
+</div>
+
+<div class="footer">
+  © 2026 • Доставка Новою Поштою по всій Україні<br>
+  <a href="#">Політика конфіденційності</a> • <a href="#">Умови повернення</a>
+</div>
+
+<!-- ═══ STICKY "ВАША ПОСИЛКА" ═══ -->
+<div class="parcel" id="parcel">
+  <div class="parcel__err" id="parcelErr">Не вдалося додати. Перевірте зв'язок і спробуйте ще раз.</div>
+  <div class="parcel__in">
+    <div class="parcel__info">
+      <div class="parcel__count" id="parcelCount">1 товар у посилці</div>
+      <div class="parcel__sumrow">
+        <span class="parcel__sum" id="parcelSum">0 ₴</span>
+        <span class="parcel__save" id="parcelSave"></span>
+      </div>
+    </div>
+    <button class="parcel__btn" id="parcelBtn" type="button">
+      <span class="txt">Додати до замовлення</span>
+      <span class="spin"></span>
+    </button>
+    <div class="giftbar" id="giftbar">
+      <div class="giftbar__in">
+        <span class="giftbar__ic">🎁</span>
+        <div class="giftbar__body">
+          <div class="giftbar__txt" id="giftTxt"></div>
+          <div class="giftbar__track">
+            <div class="giftbar__fill" id="giftFill"></div>
+            <div class="giftbar__tick" id="giftTick1" style="left:50%">✓</div>
+            <div class="giftbar__tick" id="giftTick2" style="left:100%">✓</div>
+          </div>
+          <div class="giftbar__tiers">
+            <span class="giftbar__tierlbl" id="giftLbl1"></span>
+            <span class="giftbar__tierlbl" id="giftLbl2"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ SUCCESS OVERLAY ═══ -->
+<div class="done" id="done">
+  <div class="done__card">
+    <div class="done__icon"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></div>
+    <div class="done__title">Товари додано до посилки!</div>
+    <p class="done__text" id="doneText">Менеджер підтвердить усе одним дзвінком.<br>Оплата — <b>при отриманні</b>.</p>
+    <button class="done__ok" id="doneOk" type="button">Додати ще щось 👀</button>
+  </div>
+</div>
+
+<!-- ═══ BOTTOM SHEET "ДЕТАЛЬНІШЕ" ═══ -->
+<div class="sheet" id="sheet">
+  <div class="sheet__card">
+    <div class="sheet__grab"></div>
+    <div class="sheet__head">
+      <div class="sheet__name" id="shName"></div>
+      <button class="sheet__close" id="shClose" type="button" aria-label="Закрити"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </div>
+    <div class="pcard__media sheet__media" id="shMedia"></div>
+    <p class="sheet__desc" id="shDesc"></p>
+    <div class="sheet__feats" id="shFeats"></div>
+    <div class="sheet__pricerow">
+      <span class="pcard__price" id="shPrice"></span>
+      <span class="pcard__old" id="shOld"></span>
+      <span class="pcard__save" id="shSave"></span>
+    </div>
+    <button class="sheet__add" id="shAdd" type="button">Додати до замовлення</button>
+  </div>
+</div>
+
+<script>
+(function(){
+'use strict';
+
+/* ═══════════════════════════════════════════════════
+   ДАНІ ТОВАРІВ — ЄДИНЕ МІСЦЕ ДЛЯ ЗАМІНИ БЕКЕНДОМ
+   ───────────────────────────────────────────────────
+   Бекенд може:
+   а) Замінити цей масив при генерації сторінки, АБО
+   б) Задати window.LT_PRODUCTS ДО цього скрипта — тоді
+      використається він.
+   images: масив URL; у картці використовується лише перше фото. Якщо порожній —
+   рендериться плейсхолдер.
+   ═══════════════════════════════════════════════════ */
+var PRODUCTS = window.LT_PRODUCTS || [
+  {
+    id: 'elvord-50k',
+    name: 'Ельворд 50К (новий)',
+    benefit: 'Універсальний засіб — топ продажів цього місяця',
+    price: 399, old: 639,
+    images: [],
+    flag: 'ХІТ ПРОДАЖУ',
+    tag: 'universal', comboPartner: 'microfibra-25',
+    rating: 4.8, reviews: 1204, withOrder: 68,
+    desc: 'Найпопулярніший товар серед наших покупців. Беруть разом із основним замовленням у 2 з 3 випадків.',
+    feats: ['Вистачає на 2–3 місяці використання','Перевірено тисячами покупців','Гарантія повернення 30 днів']
+  },
+  {
+    id: 'microfibra-25',
+    name: 'Мікрофібра Універсальна 25×25 см',
+    benefit: 'Ідеальна пара до вашого замовлення — без розводів',
+    price: 99, old: 245,
+    images: [],
+    flag: '',
+    tag: 'clean',
+    rating: 4.7, reviews: 892, withOrder: 41,
+    desc: 'Щільна мікрофібра для сухого та вологого прибирання. Не лишає ворсу і розводів на будь-яких поверхнях.',
+    feats: ['Витримує 300+ прань','Не дряпає поверхні','Розмір 25×25 см — зручно для рук']
+  },
+  {
+    id: 'wild-tornado',
+    name: 'Wild Tornado — засіб для труб',
+    benefit: 'Прочищає засмічення за 15 хвилин без сантехніка',
+    price: 149, old: 239,
+    images: [],
+    flag: '',
+    tag: 'plumbing', stock: 6,
+    rating: 4.6, reviews: 517, withOrder: 29,
+    desc: 'Потужні гранули розчиняють жир, волосся та наліт у трубах. Одна засипка — і злив працює як новий.',
+    feats: ['Діє за 15 хвилин','Безпечний для пластикових труб','Вистачає на 3–4 застосування']
+  },
+  {
+    id: 'lamp-usb',
+    name: 'Лампа USB міні',
+    benefit: 'Світло завжди під рукою — навіть при відключеннях',
+    price: 99, old: 349,
+    images: [],
+    flag: '',
+    tag: 'light', stock: 4,
+    desc: 'Компактна USB-лампа: працює від павербанка, ноутбука чи зарядки. Незамінна при відключеннях світла.',
+    feats: ['Яскраве тепле світло','Гнучка ніжка — направите куди треба','Майже не споживає заряд']
+  },
+  {
+    id: 'wax-wood',
+    name: 'Бджолиний віск для дерева',
+    benefit: 'Повертає меблям вигляд нових за одне натирання',
+    price: 109, old: 299,
+    images: [],
+    flag: '',
+    tag: 'furniture',
+    desc: 'Натуральний віск відновлює колір, приховує подряпини та захищає деревину від вологи.',
+    feats: ['100% натуральний склад','Прибирає дрібні подряпини','Захищає від вологи та пересихання']
+  },
+  {
+    id: 'spray-yellow',
+    name: 'Спрей від пожовтіння 250 мл',
+    benefit: 'Відбілює пластик, підошви та білі речі',
+    price: 109, old: 299,
+    images: [],
+    flag: '',
+    tag: 'clean',
+    desc: 'Прибирає жовтизну з пластику, підошов взуття, підвіконь і побутової техніки. Нанесли — витерли — біле.',
+    feats: ['Результат з першого застосування','Не пошкоджує поверхню','Об\u02BCєм 250 мл — надовго']
+  },
+  {
+    id: 'cream-lanmay',
+    name: 'Крем LANMAY: легкість ніг',
+    benefit: 'Знімає втому та важкість у ногах за 10 хвилин',
+    price: 119, old: 299,
+    images: [],
+    flag: '',
+    tag: 'health',
+    desc: 'Охолоджувальний крем для втомлених ніг. Тонізує, знімає набряки та відчуття важкості наприкінці дня.',
+    feats: ['Ефект прохолоди одразу','Підходить для щоденного догляду','Економна витрата']
+  },
+  {
+    id: 'warts-3ml',
+    name: 'Засіб від бородавок 3 мл',
+    benefit: 'Делікатне рішення проблеми вдома',
+    price: 109, old: 299,
+    images: [],
+    flag: '',
+    tag: 'health', stock: 5,
+    desc: 'Точковий засіб для домашнього застосування. Зручний аплікатор — наносите тільки туди, куди треба.',
+    feats: ['Точний аплікатор','Курс — 1 флакон','Непомітна упаковка']
+  }
+];
+/* stock — РЕАЛЬНА кількість одиниць зі знижкою на складі (від бекенду).
+   Показується як індикатор дефіциту тільки якщо задано і ≤ 8 —
+   НІКОЛИ не вигадуйте це число на фронті, це має бути правдиві дані. */
+
+/* ═══════════════════════════════════════════════════
+   ДАНІ ЗАМОВЛЕННЯ — для блоку "Ваше замовлення" і персоналізації
+   ───────────────────────────────────────────────────
+   Бекенд задає window.LT_ORDER ДО цього скрипта:
+   window.LT_ORDER = {
+     number: '#12489',
+     items: [{name:'...', qty:1, price:999}, ...],
+     total: 999,
+     categories: ['clean','universal']  // теги товарів у замовленні —
+                                         // використовується, щоб підняти
+                                         // релевантні cross-sell товари наверх
+   }
+   Якщо не задано — блок резюме просто не рендериться.
+   ═══════════════════════════════════════════════════ */
+var DEMO_ORDER = {
+  number: '№ 84213',
+  items: [{ name:'Набір для миття вікон Glass Master', qty:1, price:749, tag:'clean' }],
+  total: 749,
+  categories: ['clean']
+};
+var ORDER = window.LT_ORDER || DEMO_ORDER; /* ⚠️ бекенд: задайте window.LT_ORDER ДО цього скрипта — заміните демо-дані */
+
+/* ═══ Трекінг подій (опційно) ═══
+   Бекенд/аналітика підписується на window.onCrossSellEvent(name, data)
+   Події: view_details, add_item, remove_item, add_combo, submit_success, submit_error */
+function track(name, data){
+  if(typeof window.onCrossSellEvent === 'function'){
+    try{ window.onCrossSellEvent(name, data || {}); }catch(e){}
+  }
+}
+
+/* ═══ Плейсхолдери фото (заміняться реальними URL) ═══
+   ВАЖЛИВО: це тимчасова заглушка. Реальні фото товару — один із
+   найсильніших факторів довіри й конверсії. Підставте масив images:[url,...]
+   у відповідному товарі в PRODUCTS (або через window.LT_PRODUCTS),
+   і плейсхолдер більше не використовуватиметься для цього товару. */
+var PH_COLORS = [['#F5EFE6','#E8DCC8'],['#EAF1F5','#CBDDE8'],['#F5EAEA','#E8CCCC'],['#EAF5EE','#CCE8D6']];
+var PH_ICON = {universal:'🧴', clean:'🧽', plumbing:'🚿', light:'💡', furniture:'🪵', health:'❤️‍🩹'};
+function placeholderSVG(name, i, tag){
+  var c = PH_COLORS[i % PH_COLORS.length];
+  var icon = PH_ICON[tag] || '📦';
+  return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice">'
+    + '<defs><linearGradient id="g'+i+'" x1="0" y1="0" x2="1" y2="1">'
+    + '<stop offset="0" stop-color="'+c[0]+'"/><stop offset="1" stop-color="'+c[1]+'"/></linearGradient></defs>'
+    + '<rect width="400" height="500" fill="url(#g'+i+')"/>'
+    + '<text x="200" y="250" text-anchor="middle" dominant-baseline="middle" font-family="Manrope,sans-serif" font-size="56">'+icon+'</text>'
+    + '<text x="200" y="305" text-anchor="middle" font-family="Manrope,sans-serif" font-size="15" font-weight="700" fill="#7A756C">ФОТО ТОВАРУ</text>'
+    + '</svg>';
+}
+
+/* ═══ УТИЛІТИ ═══ */
+function $(s){return document.querySelector(s)}
+function fmt(n){return n.toString().replace(/\B(?=(\d{3})+(?!\d))/g,'\u00A0')}
+function disc(p){return Math.round((1 - p.price/p.old)*100)}
+function plural(n){
+  var m10=n%10, m100=n%100;
+  if(m10===1 && m100!==11) return n+' товар';
+  if(m10>=2 && m10<=4 && (m100<10||m100>=20)) return n+' товари';
+  return n+' товарів';
+}
+function starsHTML(r){
+  var full = Math.round(r*2)/2;
+  var out = '';
+  for(var i=1;i<=5;i++){
+    if(full>=i) out += '★';
+    else if(full>=i-0.5) out += '⯨';
+    else out += '☆';
+  }
+  return out;
+}
+var GIFT_T1 = 500, GIFT_T2 = 1000;
+var GIFT1_NAME = 'мікрофібра', GIFT2_NAME = 'спрей від пожовтіння';
+
+/* ═══ ПЕРСОНАЛІЗАЦІЯ: піднімаємо товари, що пасують до категорій замовлення ═══ */
+var personalized = false;
+if(ORDER && ORDER.categories && ORDER.categories.length){
+  var cats = ORDER.categories;
+  var matched = PRODUCTS.filter(function(p){ return cats.indexOf(p.tag) > -1; });
+  var rest = PRODUCTS.filter(function(p){ return cats.indexOf(p.tag) === -1; });
+  if(matched.length){ PRODUCTS = matched.concat(rest); personalized = true; }
+}
+
+/* ═══ РЕЗЮМЕ ЗАМОВЛЕННЯ + ДОДАТКОВА КІЛЬКІСТЬ ОСНОВНОГО ТОВАРУ ═══ */
+var ORDER_BASE_TOTAL = (ORDER && ORDER.items && ORDER.items.length)
+  ? (ORDER.total != null ? ORDER.total : ORDER.items.reduce(function(s,i){return s+i.price*i.qty},0))
+  : 0;
+var orderBaseQty = [];
+var orderExtras = {}; /* {index: qty понад уже підтверджену кількість} */
+
+function getOrderExtraItems(){
+  if(!ORDER || !ORDER.items) return [];
+  return Object.keys(orderExtras).map(function(key){
+    var oi = +key, it = ORDER.items[oi], q = orderExtras[key] || 0;
+    return {
+      id: it.id || ('main-order-'+oi),
+      name: it.name,
+      qty: q,
+      price: it.price,
+      old: it.old || it.price,
+      source: 'main_order',
+      orderItemIndex: oi
+    };
+  }).filter(function(it){ return it.qty > 0; });
+}
+function getOrderExtrasSum(){
+  return getOrderExtraItems().reduce(function(s,it){ return s + it.price*it.qty; }, 0);
+}
+function renderOrderSummary(){
+  if(!ORDER || !ORDER.items || !ORDER.items.length) return;
+  $('#orderList').innerHTML = ORDER.items.map(function(it, oi){
+    var currentQty = orderBaseQty[oi] + (orderExtras[oi] || 0);
+    var thumb = it.image
+      ? '<img src="'+it.image+'" alt="'+it.name+'" loading="lazy">'
+      : placeholderSVG(it.name, 100+oi, it.tag);
+    return '<div class="ordersum__row" data-order-index="'+oi+'">'
+      + '<div class="ordersum__thumb">'+thumb+'</div>'
+      + '<div class="ordersum__info">'
+      +   '<span class="ordersum__name">'+it.name+'</span>'
+      +   '<div class="ordersum__qty">'
+      +     '<button class="ordersum__qbtn" type="button" data-order-minus="'+oi+'" aria-label="Зменшити кількість" '+(currentQty<=orderBaseQty[oi]?'disabled':'')+'>−</button>'
+      +     '<span class="ordersum__qval" data-order-qty="'+oi+'">'+currentQty+' шт</span>'
+      +     '<button class="ordersum__qbtn" type="button" data-order-plus="'+oi+'" aria-label="Збільшити кількість" '+(currentQty>=10?'disabled':'')+'>+</button>'
+      +   '</div>'
+      + '</div>'
+      + '<b class="ordersum__price" data-order-line="'+oi+'">'+fmt(it.price*currentQty)+' ₴</b>'
+      + '</div>';
+  }).join('');
+  var extrasSum = getOrderExtrasSum();
+  $('#orderTotalLabel').textContent = extrasSum ? 'Разом після додавання' : 'Разом';
+  $('#orderTotal').textContent = fmt(ORDER_BASE_TOTAL + extrasSum) + ' ₴';
+}
+
+if(ORDER && ORDER.items && ORDER.items.length){
+  orderBaseQty = ORDER.items.map(function(it){ return Math.max(1, Number(it.qty) || 1); });
+  $('#orderNum').textContent = ORDER.number ? 'Замовлення '+ORDER.number : '';
+  renderOrderSummary();
+  $('#ordersum').style.display = '';
+
+  $('#orderList').addEventListener('click', function(e){
+    var plus = e.target.closest('[data-order-plus]');
+    var minus = e.target.closest('[data-order-minus]');
+    if(!plus && !minus) return;
+    var oi = +(plus ? plus.dataset.orderPlus : minus.dataset.orderMinus);
+    var extra = orderExtras[oi] || 0;
+    var currentQty = orderBaseQty[oi] + extra;
+    if(plus && currentQty < 10){
+      orderExtras[oi] = extra + 1;
+      track('add_main_item', {orderItemIndex:oi, name:ORDER.items[oi].name, extraQty:orderExtras[oi]});
+    }
+    if(minus && extra > 0){
+      orderExtras[oi] = extra - 1;
+      if(orderExtras[oi] <= 0) delete orderExtras[oi];
+      track('remove_main_item', {orderItemIndex:oi, name:ORDER.items[oi].name, extraQty:orderExtras[oi]||0});
+    }
+    renderOrderSummary();
+    updateParcel();
+  });
+
+  /* Бекенд: підпишіться на window.onContactManager, щоб відкрити чат/
+     ініціювати дзвінок. Якщо колбек не заданий — показуємо просту
+     текстову відповідь без вигаданих номерів телефону. */
+  $('#orderContact').addEventListener('click', function(){
+    track('contact_manager_click', {orderNumber: ORDER.number});
+    if(typeof window.onContactManager === 'function'){
+      window.onContactManager();
+    } else {
+      this.textContent = '✓ Ми зателефонуємо і все уточнимо';
+      this.disabled = true;
+    }
+  });
+}
+
+/* ═══ СТАН КОШИКА: {id: qty} ═══ */
+var cart = {};
+var VISIBLE_COUNT = 4;
+
+/* ═══ ОДНЕ ФОТО НА ТОВАР ═══ */
+function productImageHTML(p, idxBase){
+  var src = (p.images && p.images.length) ? p.images[0] : null;
+  return '<div class="pcard__image">'
+    + (src ? '<img src="'+src+'" alt="'+p.name+'" loading="lazy">' : placeholderSVG(p.name, idxBase, p.tag))
+    + '</div>';
+}
+function productThumbHTML(p, idxBase){
+  var src = (p.images && p.images.length) ? p.images[0] : null;
+  return src ? '<img src="'+src+'" alt="'+p.name+'" loading="lazy">' : placeholderSVG(p.name, idxBase, p.tag);
+}
+
+/* ═══ РЕНДЕР КАРТОК ═══ */
+var plist = $('#plist');
+
+if(!PRODUCTS.length){
+  plist.innerHTML = '<div class="empty-state">Наразі немає доступних пропозицій для вашого замовлення.</div>';
+} else {
+PRODUCTS.forEach(function(p, idx){
+  var card = document.createElement('div');
+  card.className = 'pcard' + (idx===0 ? ' pcard--top' : '') + (idx>=VISIBLE_COUNT ? ' pcard--hidden' : '');
+  card.dataset.id = p.id;
+
+  var flagHtml = p.flag
+    ? '<span class="pcard__flag'+(p.flagGreen?' pcard__flag--green':'')+'">'+p.flag+'</span>'
+    : '';
+
+  var socialHtml = p.rating
+    ? '<div class="pcard__social"><span class="stars">'+starsHTML(p.rating)+'</span><span class="cnt">'+p.rating.toFixed(1)+' ('+p.reviews+')</span>'
+      + (p.withOrder ? '<span class="sep">·</span><span class="buy">'+p.withOrder+'% додають разом</span>' : '')
+      + '</div>'
+    : '';
+
+  var stockHtml = (typeof p.stock === 'number' && p.stock <= 8)
+    ? '<div class="pcard__stock">⏳ Зі знижкою лишилось <b>'+p.stock+' шт</b></div>'
+    : '';
+
+  var pickLabel = personalized && idx===0
+    ? '<div class="pcard__pick">🎯 Пасує саме до вашого замовлення</div>'
+    : (idx===0 ? '<div class="pcard__pick">⭐ Найчастіше додають до цього замовлення</div>' : '');
+
+  card.innerHTML =
+    pickLabel
+    + '<div class="pcard__media">'
+    + productImageHTML(p, idx)
+    + '<span class="pcard__disc">−'+disc(p)+'%</span>'
+    + flagHtml
+    + '</div>'
+    + '<div class="pcard__body">'
+    +   '<div class="pcard__name">'+p.name+'</div>'
+    +   '<div class="pcard__benefit">'+p.benefit+'</div>'
+    +   socialHtml
+    +   '<div class="pcard__pricerow">'
+    +     '<span class="pcard__price">'+fmt(p.price)+' <small>₴</small></span>'
+    +     '<span class="pcard__old">'+fmt(p.old)+' ₴</span>'
+    +     '<span class="pcard__save">Економія '+fmt(p.old-p.price)+' ₴</span>'
+    +   '</div>'
+    +   stockHtml
+    +   '<div class="pcard__actions">'
+    +     '<button class="pcard__more" type="button" data-more="'+p.id+'">Детальніше</button>'
+    +     '<button class="pcard__add" type="button" data-add="'+p.id+'">➕ Додати</button>'
+    +     '<div class="pcard__qty">'
+    +       '<button class="pcard__qbtn" type="button" data-minus="'+p.id+'" aria-label="Зменшити кількість">−</button>'
+    +       '<div class="pcard__qval"><span data-qty="'+p.id+'">1 шт</span><small>у посилці ✓</small></div>'
+    +       '<button class="pcard__qbtn" type="button" data-plus="'+p.id+'" aria-label="Збільшити кількість">+</button>'
+    +     '</div>'
+    +   '</div>'
+    + '</div>';
+
+  plist.appendChild(card);
+});
+}
+
+
+/* ═══ ПОКАЗАТИ ЩЕ ═══ */
+var showMoreBtn = $('#showMoreBtn');
+function productWord(n){
+  var m10=n%10, m100=n%100;
+  if(m10===1 && m100!==11) return 'товар';
+  if(m10>=2 && m10<=4 && (m100<10||m100>=20)) return 'товари';
+  return 'товарів';
+}
+if(PRODUCTS.length > VISIBLE_COUNT){
+  var hiddenCount = PRODUCTS.length - VISIBLE_COUNT;
+  showMoreBtn.style.display = '';
+  $('#showMoreCount').textContent = hiddenCount;
+  $('#showMoreWord').textContent = productWord(hiddenCount);
+  showMoreBtn.addEventListener('click', function(){
+    plist.querySelectorAll('.pcard--hidden').forEach(function(c){ c.classList.remove('pcard--hidden'); });
+    showMoreBtn.style.display = 'none';
+  });
+}
+
+/* ═══ КОШИК: додати / кількість ═══ */
+function getProduct(id){ return PRODUCTS.filter(function(p){return p.id===id})[0]; }
+
+function setQty(id, qty, silent){
+  var card = plist.querySelector('.pcard[data-id="'+id+'"]');
+  var was = cart[id] || 0;
+  if(qty <= 0){
+    delete cart[id];
+    if(card) card.classList.remove('added');
+    if(!silent && was>0) track('remove_item', {id:id});
+  } else {
+    cart[id] = qty;
+    if(card){
+      card.classList.add('added');
+      card.querySelector('[data-qty="'+id+'"]').textContent = qty + ' шт';
+      if(was===0){
+        card.classList.add('just-added');
+        setTimeout(function(){ card.classList.remove('just-added'); }, 820);
+      }
+    }
+    if(!silent && was===0) track('add_item', {id:id});
+  }
+  syncCombo();
+  updateParcel();
+}
+
+document.addEventListener('click', function(e){
+  var t = e.target.closest('[data-add],[data-plus],[data-minus],[data-more]');
+  if(!t) return;
+  var id = t.dataset.add || t.dataset.plus || t.dataset.minus || t.dataset.more;
+  if(t.dataset.add)   setQty(id, 1);
+  if(t.dataset.plus)  setQty(id, Math.min((cart[id]||0)+1, 10));
+  if(t.dataset.minus) setQty(id, (cart[id]||0)-1);
+  if(t.dataset.more)  openSheet(id);
+});
+
+/* ═══ STICKY "ВАША ПОСИЛКА" ═══ */
+var parcel = $('#parcel');
+function comboBonus(){
+  if(!comboP1 || !comboP2) return 0;
+  var q = comboQty();
+  if(!q) return 0;
+  var sumPrice = comboP1.price + comboP2.price;
+  return Math.round(sumPrice * 0.08) * q; // 8% бонус за кожен повний набір у кошику
+}
+function updateParcel(){
+  var ids = Object.keys(cart);
+  var extraItems = getOrderExtraItems();
+  var sum=0, oldSum=0, items=0;
+  ids.forEach(function(id){
+    var p = getProduct(id), q = cart[id];
+    sum += p.price*q; oldSum += p.old*q; items += q;
+  });
+  extraItems.forEach(function(it){
+    sum += it.price*it.qty;
+    oldSum += (it.old || it.price)*it.qty;
+    items += it.qty;
+  });
+  var bonus = comboBonus();
+  sum -= bonus;
+  updateGiftbar(sum);
+  if(!ids.length && !extraItems.length){
+    parcel.classList.remove('show');
+    return;
+  }
+  $('#parcelCount').textContent = plural(items) + ' буде додано до посилки';
+  $('#parcelSum').textContent = fmt(sum) + '\u00A0₴';
+  var saving = oldSum-sum;
+  $('#parcelSave').textContent = saving > 0 ? 'економія ' + fmt(saving) + ' ₴' : '';
+  parcel.classList.add('show');
+}
+
+var giftbar = $('#giftbar');
+$('#giftLbl1').textContent = GIFT_T1+' ₴ · '+GIFT1_NAME;
+$('#giftLbl2').textContent = GIFT_T2+' ₴ · +'+GIFT2_NAME;
+function updateGiftbar(sum){
+  var pct = Math.min(100, Math.round(sum/GIFT_T2*100));
+  $('#giftFill').style.width = pct+'%';
+  $('#giftTick1').classList.toggle('on', sum>=GIFT_T1);
+  $('#giftTick2').classList.toggle('on', sum>=GIFT_T2);
+  $('#giftLbl1').classList.toggle('on', sum>=GIFT_T1);
+  $('#giftLbl2').classList.toggle('on', sum>=GIFT_T2);
+  giftbar.classList.toggle('giftbar--t1', sum>=GIFT_T1);
+  giftbar.classList.toggle('giftbar--t2', sum>=GIFT_T2);
+  if(sum >= GIFT_T2){
+    $('#giftTxt').innerHTML = '🎉 Обидва подарунки: <b>'+GIFT1_NAME+' + '+GIFT2_NAME+'</b>';
+  } else if(sum >= GIFT_T1){
+    $('#giftTxt').innerHTML = '✓ '+GIFT1_NAME.charAt(0).toUpperCase()+GIFT1_NAME.slice(1)+' ваша · ще <b>'+fmt(GIFT_T2-sum)+' ₴</b> до подарунка «<b>'+GIFT2_NAME+'</b>»';
+  } else {
+    $('#giftTxt').innerHTML = 'Ще <b>'+fmt(GIFT_T1-sum)+' ₴</b> до подарунка «<b>'+GIFT1_NAME+'</b>»';
+  }
+}
+
+/* ═══ КОМБО-ПРОПОЗИЦІЯ ═══ */
+var combo = $('#combo'), comboP1 = null, comboP2 = null;
+(function initCombo(){
+  var base = PRODUCTS.filter(function(p){ return p.comboPartner; })[0];
+  if(!base){ combo.style.display='none'; return; }
+  comboP2 = getProduct(base.comboPartner);
+  if(!comboP2){ combo.style.display='none'; return; }
+  comboP1 = base;
+  var extra = 0.08; // додаткові 8% знижки за комплект
+  var sumPrice = comboP1.price + comboP2.price;
+  var comboPrice = Math.round(sumPrice * (1-extra));
+  var comboOld = comboP1.old + comboP2.old;
+  $('#comboTitle').textContent = comboP1.name + ' + ' + comboP2.name;
+  $('#comboItems').innerHTML =
+    '<div class="combo__thumb">'+productThumbHTML(comboP1,90)+'</div>'
+    + '<span class="combo__plus">+</span>'
+    + '<div class="combo__thumb">'+productThumbHTML(comboP2,91)+'</div>'
+    + '<span class="combo__names">Обидва товари в одній посилці, без переплати за доставку</span>';
+  $('#comboPrice').innerHTML = fmt(comboPrice)+' <small>₴</small>';
+  $('#comboOld').textContent = fmt(comboOld)+' ₴';
+  $('#comboSave').textContent = 'Економія '+fmt(comboOld-comboPrice)+' ₴';
+  combo.dataset.comboPrice = comboPrice;
+})();
+function comboQty(){
+  if(!comboP1 || !comboP2) return 0;
+  return Math.min(cart[comboP1.id]||0, cart[comboP2.id]||0);
+}
+function pluralSet(n){
+  var m10=n%10, m100=n%100;
+  if(m10===1 && m100!==11) return n+' набір';
+  if(m10>=2 && m10<=4 && (m100<10||m100>=20)) return n+' набори';
+  return n+' наборів';
+}
+function syncCombo(){
+  if(!comboP1 || !comboP2) return;
+  var q = comboQty();
+  combo.classList.toggle('added', q>0);
+  if(q>0) $('#comboQtyVal').textContent = pluralSet(q);
+}
+function comboAddOne(){
+  var q1 = cart[comboP1.id]||0, q2 = cart[comboP2.id]||0;
+  if(q1>=10 || q2>=10) return; // той самий ліміт, що й на окремих товарах
+  var wasZero = comboQty()===0;
+  setQty(comboP1.id, q1+1, true);
+  setQty(comboP2.id, q2+1, true);
+  track('add_combo', {ids:[comboP1.id, comboP2.id], qty: comboQty()});
+  syncCombo();
+  updateParcel();
+  if(wasZero){
+    combo.classList.add('just-added');
+    setTimeout(function(){ combo.classList.remove('just-added'); }, 820);
+  }
+}
+function comboRemoveOne(){
+  var q1 = cart[comboP1.id]||0, q2 = cart[comboP2.id]||0;
+  if(q1<=0 || q2<=0) return;
+  setQty(comboP1.id, q1-1, true);
+  setQty(comboP2.id, q2-1, true);
+  track('remove_combo', {ids:[comboP1.id, comboP2.id], qty: comboQty()});
+  syncCombo();
+  updateParcel();
+}
+$('#comboAdd').addEventListener('click', function(){ if(comboP1 && comboP2) comboAddOne(); });
+$('#comboPlus').addEventListener('click', function(){ if(comboP1 && comboP2) comboAddOne(); });
+$('#comboMinus').addEventListener('click', function(){ if(comboP1 && comboP2) comboRemoveOne(); });
+
+/* ═══ ПІДТВЕРДЖЕННЯ ═══
+   Бекенд: підпишіться на window.onCrossSellSubmit(payload)
+   payload = { orderNumber, items, extraMainItems, crossSellItems, total }
+   Якщо колбек повертає Promise — success покажеться після resolve.
+   ═══════════════════════════════ */
+var parcelBtn = $('#parcelBtn'), parcelErr = $('#parcelErr');
+function showParcelErr(){
+  parcelErr.classList.add('show');
+  clearTimeout(showParcelErr._t);
+  showParcelErr._t = setTimeout(function(){ parcelErr.classList.remove('show'); }, 6000);
+}
+parcelBtn.addEventListener('click', function(){
+  if(parcelBtn.classList.contains('loading')) return;
+  parcelErr.classList.remove('show');
+  var bonus = comboBonus();
+  var extraMainItems = getOrderExtraItems();
+  var crossSellItems = Object.keys(cart).map(function(id){
+    var p = getProduct(id);
+    return { id:id, name:p.name, qty:cart[id], price:p.price, source:'cross_sell' };
+  });
+  var payload = {
+    orderNumber: ORDER && ORDER.number ? ORDER.number : null,
+    items: extraMainItems.concat(crossSellItems),
+    extraMainItems: extraMainItems,
+    crossSellItems: crossSellItems,
+    total: getOrderExtrasSum() + Object.keys(cart).reduce(function(s,id){ return s + getProduct(id).price*cart[id]; }, 0) - bonus,
+    comboBonus: bonus
+  };
+  parcelBtn.classList.add('loading');
+
+  var after = function(){
+    parcelBtn.classList.remove('loading');
+    var n = payload.items.reduce(function(s,i){return s+i.qty},0);
+    $('#doneText').innerHTML = plural(n)+' на суму <b>'+fmt(payload.total)+' ₴</b> додано до вашої посилки.<br>Оплата — <b>при отриманні</b>, разом із замовленням.';
+    $('#done').classList.add('show');
+    document.body.style.overflow = 'hidden';
+    track('submit_success', payload);
+  };
+
+  if(typeof window.onCrossSellSubmit === 'function'){
+    var r = window.onCrossSellSubmit(payload);
+    if(r && typeof r.then === 'function'){
+      r.then(after).catch(function(){
+        parcelBtn.classList.remove('loading');
+        showParcelErr();
+        track('submit_error', payload);
+      });
+    }
+    else setTimeout(after, 900);
+  } else {
+    console.log('CROSS-SELL PAYLOAD:', JSON.stringify(payload));
+    setTimeout(after, 900);
+  }
+});
+$('#doneOk').addEventListener('click', function(){
+  $('#done').classList.remove('show');
+  document.body.style.overflow = '';
+});
+
+/* ═══ BOTTOM SHEET ═══ */
+var sheet = $('#sheet'), sheetId = null;
+function openSheet(id){
+  var p = getProduct(id); sheetId = id;
+  track('view_details', {id:id});
+  clearTimeout(sheetCloseTimer);
+  sheet.classList.remove('sheet--closing');
+  var sheetCardEl = sheet.querySelector('.sheet__card');
+  sheetCardEl.style.transform = '';
+  sheetCardEl.style.transition = '';
+  $('#shName').textContent = p.name;
+  var shMedia = $('#shMedia');
+  shMedia.innerHTML = productImageHTML(p, 500);
+  $('#shDesc').textContent = p.desc;
+  $('#shFeats').innerHTML = p.feats.map(function(f){
+    return '<div class="sheet__feat"><span>✓</span><div>'+f+'</div></div>';
+  }).join('');
+  $('#shPrice').innerHTML = fmt(p.price)+' <small>₴</small>';
+  $('#shOld').textContent = fmt(p.old)+' ₴';
+  $('#shSave').textContent = '−'+disc(p)+'%';
+  $('#shAdd').textContent = cart[id] ? '✓ Вже в посилці — додати ще' : 'Додати до замовлення';
+  sheet.classList.add('show');
+  document.body.style.overflow = 'hidden';
+}
+var sheetCloseTimer = null;
+function closeSheet(){
+  var sheetCardEl = sheet.querySelector('.sheet__card');
+  sheet.classList.add('sheet--closing');
+  sheetCardEl.style.transform = 'translateY(100%)';
+  clearTimeout(sheetCloseTimer);
+  sheetCloseTimer = setTimeout(function(){
+    sheet.classList.remove('show');
+    sheet.classList.remove('sheet--closing');
+    document.body.style.overflow = '';
+    sheetCardEl.style.transform = '';
+    sheetCardEl.style.transition = '';
+  }, 330);
+}
+$('#shClose').addEventListener('click', closeSheet);
+sheet.addEventListener('click', function(e){ if(e.target===sheet) closeSheet(); });
+$('#shAdd').addEventListener('click', function(){
+  setQty(sheetId, (cart[sheetId]||0)+1);
+  closeSheet();
+});
+
+/* ═══ СВАЙП ВНИЗ ДЛЯ ЗАКРИТТЯ ШТОРКИ ═══
+   Тягнемо за смужку-хватку або за заголовок; сама область з описом/
+   характеристиками лишається скролюваною як завжди. */
+(function initSheetSwipe(){
+  var sheetCard = sheet.querySelector('.sheet__card');
+  var grab = sheet.querySelector('.sheet__grab');
+  var head = sheet.querySelector('.sheet__head');
+  var startY = 0, dy = 0, dragging = false;
+  var CLOSE_THRESHOLD = 90;
+  var UP_MAX = 46;        // м'яка межа підйому вгору (немає куди розкриватись далі)
+  var UP_RESISTANCE = 0.35;
+
+  function dampen(raw){
+    if(raw >= 0) return raw; // вниз — рухається 1:1 за пальцем
+    return Math.max(raw * UP_RESISTANCE, -UP_MAX); // вгору — з "гумовим" опором
+  }
+  function onDown(e){
+    if(e.target.closest('.sheet__close')) return;
+    dragging = true;
+    startY = e.clientY;
+    sheetCard.style.transition = 'none'; // під час руху — без анімації, 1:1 за пальцем
+    try{ e.target.setPointerCapture(e.pointerId); }catch(err){}
+  }
+  function onMove(e){
+    if(!dragging) return;
+    dy = dampen(e.clientY - startY);
+    sheetCard.style.transform = 'translateY('+dy+'px)';
+  }
+  function onUp(){
+    if(!dragging) return;
+    dragging = false;
+    if(dy > CLOSE_THRESHOLD){
+      sheetCard.style.transition = ''; // стандартна плавна анімація закриття
+      closeSheet();
+    } else {
+      sheetCard.style.transition = 'transform .45s cubic-bezier(.34,1.35,.64,1)'; // м'який відскок назад
+      sheetCard.style.transform = '';
+    }
+    dy = 0;
+  }
+  [grab, head].forEach(function(el){
+    if(!el) return;
+    el.style.touchAction = 'none';
+    el.addEventListener('pointerdown', onDown);
+  });
+  window.addEventListener('pointermove', onMove);
+  window.addEventListener('pointerup', onUp);
+  window.addEventListener('pointercancel', onUp);
+})();
+
+/* ═══ ТАЙМЕР 10 хв (sessionStorage — продовжує при перезаході) ═══ */
+var DURATION = 10*60; // сек
+var KEY = 'lt_xsell_deadline';
+var deadline = sessionStorage.getItem(KEY);
+if(!deadline){ deadline = Date.now() + DURATION*1000; sessionStorage.setItem(KEY, deadline); }
+deadline = +deadline;
+var timerbar = $('#timerbar');
+function tick(){
+  var left = Math.max(0, Math.floor((deadline - Date.now())/1000));
+  $('#tMin').textContent = ('0'+Math.floor(left/60)).slice(-2);
+  $('#tSec').textContent = ('0'+left%60).slice(-2);
+  if(left>0){ setTimeout(tick, 1000); }
+  else {
+    /* час вийшов — чесно ховаємо таймер, знижки на сторінці лишаються активними */
+    timerbar.style.display = 'none';
+  }
+}
+tick();
+updateGiftbar(0);
+
+
+})();
+</script>
+</body>
+</html>
