@@ -889,6 +889,160 @@ button,a{min-width:0}
 @media(prefers-reduced-motion:reduce){
   *{animation:none!important;transition:none!important}
 }
+
+
+/* ═══ V12 — СПОКІЙНІША ПАЛІТРА + КВАДРАТНІ ФОТО ТОВАРІВ ═══ */
+:root{
+  --c-dark:#25231F;
+  --c-dark-2:#34312C;
+  --c-text:#4A4741;
+  --c-muted:#77736B;
+  --c-bg:#F5F4F1;
+  --c-card:#FFFFFF;
+  --c-border:#E3E0DA;
+  --c-border-2:#D4D0C8;
+  --c-primary:#D66A16;
+  --c-primary-2:#B95813;
+  /* Знижки використовують той самий помаранчевий акцент — без окремого червоного кольору */
+  --c-red:#D66A16;
+  --c-red-bg:#FFF3E8;
+  --c-green:#2F7A55;
+  --c-green-bg:#EEF3F0;
+  --c-green-dark:#285F46;
+  --shadow-card:0 1px 2px rgba(37,35,31,.04),0 5px 16px rgba(37,35,31,.035);
+}
+body{background:var(--c-bg)}
+.hero{background:var(--c-bg)}
+.hero__call{box-shadow:none}
+
+/* Менше кольорових рамок і градієнтів */
+.hook,
+.combo,
+.ordersum,
+.socials{
+  box-shadow:none;
+  border-color:var(--c-border);
+}
+.hook{
+  border-width:1px;
+  background:var(--c-card);
+}
+.hook__badge{
+  background:var(--c-dark);
+  color:#fff;
+}
+.hook__gifts{
+  background:#F8F7F4;
+  border-color:var(--c-border);
+}
+.hook__giftrow + .hook__giftrow{border-color:var(--c-border)}
+.hook__giftamount,
+.hook__giftrow--top .hook__giftamount{
+  background:var(--c-dark);
+  color:#fff;
+}
+.ordersum__hint{
+  background:#F4F2EE;
+  color:var(--c-text);
+}
+.combo{
+  background:var(--c-card);
+  border-width:1px;
+}
+.combo__badge{
+  background:#F1EFEB;
+  color:var(--c-dark);
+  border:1px solid var(--c-border);
+}
+.showmore{
+  background:var(--c-card);
+  border:1px solid var(--c-border);
+  color:var(--c-dark);
+}
+.showmore__count{background:var(--c-dark)}
+.showmore:active{background:#F1EFEB}
+
+/* Основні картки товарів */
+.pcard{
+  border-color:var(--c-border);
+  box-shadow:none;
+}
+.pcard--top{
+  border-color:var(--c-border);
+  box-shadow:none;
+}
+.pcard__pick{
+  background:#F0EEE9;
+  color:var(--c-dark);
+  border-bottom:1px solid var(--c-border);
+}
+.pcard__disc{
+  background:var(--c-primary);
+  box-shadow:none;
+}
+.pcard__flag,
+.pcard__flag--green{
+  background:var(--c-dark);
+  color:#fff;
+}
+.pcard__social .stars{color:var(--c-primary)}
+.pcard__social .buy{
+  color:var(--c-dark);
+  background:#F1F0ED;
+  border:1px solid var(--c-border);
+}
+.pcard__save{
+  color:var(--c-green-dark);
+  background:#F1F3F1;
+}
+
+/* Реальний квадрат 1:1 для основних фото на всіх ширинах */
+.pcard__media{
+  position:relative;
+  width:100%;
+  aspect-ratio:1 / 1 !important;
+  height:auto !important;
+  overflow:hidden;
+  background:#F1EFEB;
+}
+.pcard__image{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+}
+.pcard__image img,
+.pcard__image svg{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+.sheet__media{aspect-ratio:1 / 1 !important}
+
+/* Соцмережі в одному спокійному стилі замість двох яскравих брендових градієнтів */
+.socials__btn--tg,
+.socials__btn--vb{
+  background:var(--c-dark);
+}
+
+/* Нижня панель лишається контрастною, але без зайвих кольорових плям */
+.giftbar__fill{
+  background:var(--c-primary);
+}
+.giftbar--t1 .giftbar__fill,
+.giftbar--t2 .giftbar__fill{
+  background:var(--c-green);
+}
+
+@media(max-width:360px){
+  .pcard__media{aspect-ratio:1 / 1 !important}
+  .sheet__media{aspect-ratio:1 / 1 !important}
+}
+@media(min-width:361px){
+  .pcard__media{aspect-ratio:1 / 1 !important}
+  .sheet__media{aspect-ratio:1 / 1 !important}
+}
+
 </style>
 </head>
 <body>
@@ -1218,17 +1372,17 @@ function track(name, data){
    найсильніших факторів довіри й конверсії. Підставте масив images:[url,...]
    у відповідному товарі в PRODUCTS (або через window.LT_PRODUCTS),
    і плейсхолдер більше не використовуватиметься для цього товару. */
-var PH_COLORS = [['#F5EFE6','#E8DCC8'],['#EAF1F5','#CBDDE8'],['#F5EAEA','#E8CCCC'],['#EAF5EE','#CCE8D6']];
+var PH_COLORS = [['#F4F2EE','#E5E1DA'],['#F1F0ED','#DDD9D2'],['#F6F4F0','#E8E4DD'],['#F2F1EE','#E1DDD6']];
 var PH_ICON = {universal:'🧴', clean:'🧽', plumbing:'🚿', light:'💡', furniture:'🪵', health:'❤️‍🩹'};
 function placeholderSVG(name, i, tag){
   var c = PH_COLORS[i % PH_COLORS.length];
   var icon = PH_ICON[tag] || '📦';
-  return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice">'
+  return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice">'
     + '<defs><linearGradient id="g'+i+'" x1="0" y1="0" x2="1" y2="1">'
     + '<stop offset="0" stop-color="'+c[0]+'"/><stop offset="1" stop-color="'+c[1]+'"/></linearGradient></defs>'
-    + '<rect width="400" height="500" fill="url(#g'+i+')"/>'
-    + '<text x="200" y="250" text-anchor="middle" dominant-baseline="middle" font-family="Manrope,sans-serif" font-size="56">'+icon+'</text>'
-    + '<text x="200" y="305" text-anchor="middle" font-family="Manrope,sans-serif" font-size="15" font-weight="700" fill="#7A756C">ФОТО ТОВАРУ</text>'
+    + '<rect width="400" height="400" fill="url(#g'+i+')"/>'
+    + '<text x="200" y="195" text-anchor="middle" dominant-baseline="middle" font-family="Manrope,sans-serif" font-size="56">'+icon+'</text>'
+    + '<text x="200" y="252" text-anchor="middle" font-family="Manrope,sans-serif" font-size="15" font-weight="700" fill="#7A756C">ФОТО ТОВАРУ</text>'
     + '</svg>';
 }
 
