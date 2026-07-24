@@ -906,9 +906,9 @@ button,a{min-width:0}
   /* Знижки використовують той самий помаранчевий акцент — без окремого червоного кольору */
   --c-red:#D66A16;
   --c-red-bg:#FFF3E8;
-  --c-green:#2F7A55;
-  --c-green-bg:#EEF3F0;
-  --c-green-dark:#285F46;
+  --c-green:#D66A16;
+  --c-green-bg:#FFF3E8;
+  --c-green-dark:#B95813;
   --shadow-card:0 1px 2px rgba(37,35,31,.04),0 5px 16px rgba(37,35,31,.035);
 }
 body{background:var(--c-bg)}
@@ -1019,19 +1019,15 @@ body{background:var(--c-bg)}
 }
 .sheet__media{aspect-ratio:1 / 1 !important}
 
-/* Соцмережі в одному спокійному стилі замість двох яскравих брендових градієнтів */
-.socials__btn--tg,
-.socials__btn--vb{
-  background:var(--c-dark);
-}
+/* Telegram і Viber зберігають свої фірмові кольори */
+.socials__btn--tg{background:linear-gradient(135deg,#2AA5E0,#1B7DC4)}
+.socials__btn--vb{background:linear-gradient(135deg,#8E5BC8,#6F3FA8)}
 
-/* Нижня панель лишається контрастною, але без зайвих кольорових плям */
-.giftbar__fill{
-  background:var(--c-primary);
-}
+/* Нижня панель використовує один помаранчевий акцент */
+.giftbar__fill,
 .giftbar--t1 .giftbar__fill,
 .giftbar--t2 .giftbar__fill{
-  background:var(--c-green);
+  background:var(--c-primary);
 }
 
 @media(max-width:360px){
