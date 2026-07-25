@@ -1039,6 +1039,135 @@ body{background:var(--c-bg)}
   .sheet__media{aspect-ratio:1 / 1 !important}
 }
 
+
+
+/* ═══ ТОЧКОВІ ПРАВКИ: зелений успіх + більший блок замовлення ═══ */
+:root{
+  --c-success:#2F7D5B;
+  --c-success-dark:#245F46;
+  --c-success-soft:#EAF4EF;
+  --c-success-border:#C9E0D4;
+}
+
+/* Галочка підтвердження лишається зеленою, незалежно від помаранчевого акценту */
+.hero__check{background:var(--c-success)}
+
+/* Блок "Ваше замовлення": більша мініатюра та трохи більша типографіка */
+.ordersum{padding:16px}
+.ordersum__title{font-size:15.5px}
+.ordersum__num{font-size:13.5px}
+.ordersum__list{margin-top:11px;gap:14px}
+.ordersum__row{gap:12px;font-size:14.5px;align-items:center}
+.ordersum__thumb{
+  width:62px;
+  height:62px;
+  border-radius:11px;
+}
+.ordersum__name{font-size:14.5px;line-height:1.35}
+.ordersum__qty{margin-top:7px}
+.ordersum__qbtn{width:36px;height:32px}
+.ordersum__qval{min-width:50px;font-size:13px}
+.ordersum__price{font-size:14.5px}
+.ordersum__hint{font-size:13px;padding:10px 11px}
+.ordersum__total{font-size:15.5px}
+.ordersum__contact{font-size:13.5px}
+
+/* Зелені інформаційні мітки всередині помаранчевої версії */
+.hook__badge{
+  background:var(--c-success-soft);
+  color:var(--c-success-dark);
+  border:1px solid var(--c-success-border);
+}
+.hook__giftamount,
+.hook__giftrow--top .hook__giftamount{
+  background:var(--c-success-soft);
+  color:var(--c-success-dark);
+  border:1px solid var(--c-success-border);
+}
+
+@media(max-width:360px){
+  .ordersum{padding:13px}
+  .ordersum__title{font-size:15px}
+  .ordersum__num{font-size:12.5px}
+  .ordersum__row{gap:9px;font-size:13.5px}
+  .ordersum__thumb{width:54px;height:54px;border-radius:10px}
+  .ordersum__name{font-size:13.5px}
+  .ordersum__price{font-size:13.5px}
+  .ordersum__hint{font-size:12.5px}
+}
+
+
+/* ═══ FIX v17: стабільне позиціонування блоку "Ваше замовлення" ═══ */
+.ordersum__row{
+  display:grid;
+  grid-template-columns:62px minmax(0,1fr) auto;
+  grid-template-areas:"thumb info price";
+  column-gap:12px;
+  row-gap:0;
+  align-items:center;
+}
+.ordersum__thumb{
+  grid-area:thumb;
+  width:62px;
+  height:62px;
+  align-self:center;
+}
+.ordersum__info{
+  grid-area:info;
+  min-width:0;
+  padding:0;
+}
+.ordersum__name{
+  display:block;
+  min-width:0;
+  overflow-wrap:anywhere;
+}
+.ordersum__qty{
+  max-width:100%;
+}
+.ordersum__price{
+  grid-area:price;
+  justify-self:end;
+  align-self:center;
+  margin:0;
+  white-space:nowrap;
+}
+
+@media(max-width:420px){
+  .ordersum__row{
+    grid-template-columns:56px minmax(0,1fr);
+    grid-template-areas:
+      "thumb info"
+      "thumb price";
+    column-gap:10px;
+    row-gap:5px;
+    align-items:start;
+  }
+  .ordersum__thumb{
+    width:56px;
+    height:56px;
+    align-self:start;
+  }
+  .ordersum__price{
+    justify-self:end;
+    align-self:start;
+    margin-top:0;
+  }
+}
+
+@media(max-width:360px){
+  .ordersum__row{
+    grid-template-columns:52px minmax(0,1fr);
+    column-gap:9px;
+  }
+  .ordersum__thumb{
+    width:52px;
+    height:52px;
+  }
+  .ordersum__qbtn{width:32px;height:30px}
+  .ordersum__qval{min-width:44px}
+}
+
 </style>
 </head>
 <body>
