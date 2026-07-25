@@ -593,41 +593,68 @@ button{font-family:inherit;cursor:pointer;border:none;background:none}
 /* ═══ BOTTOM SHEET "ДЕТАЛЬНІШЕ" ═══ */
 .sheet{
   position:fixed;inset:0;z-index:80;
-  background:rgba(28,26,23,.55);
+  background:rgba(28,26,23,0);
   display:none;
   align-items:flex-end;justify-content:center;
-  transition:background-color .28s ease;
+  transition:background-color .42s cubic-bezier(.32,.72,0,1);
 }
 .sheet.show{display:flex}
-.sheet--closing{background-color:rgba(28,26,23,0)}
+.sheet.is-open{background:rgba(28,26,23,.55)}
 .sheet__card{
   background:var(--c-card);
   border-radius:var(--r-lg) var(--r-lg) 0 0;
   max-width:520px;width:100%;
   max-height:82vh;
   overflow-y:auto;
+  overscroll-behavior:contain;
+  -webkit-overflow-scrolling:touch;
   padding:10px 18px calc(22px + env(safe-area-inset-bottom));
-  animation:up .35s cubic-bezier(.25,.8,.25,1) both;
-  transition:transform .32s cubic-bezier(.25,.8,.25,1);
+  transform:translate3d(0,100%,0);
+  transition:transform .44s cubic-bezier(.32,.72,0,1);
+  backface-visibility:hidden;
 }
+.sheet.show .sheet__card{will-change:transform}
+.sheet.is-open .sheet__card{transform:translate3d(0,0,0)}
+/* під час перетягування переходи вимкнені — картка йде рівно 1:1 за пальцем */
+.sheet.is-dragging,
+.sheet.is-dragging .sheet__card{transition:none}
+.sheet.is-dragging .sheet__grab{cursor:grabbing}
 .sheet__grab{
   width:40px;height:4px;border-radius:2px;
   background:var(--c-border-2);
-  margin:4px auto 14px;
+  margin:4px auto 10px;
   cursor:grab;
+  touch-action:none;
 }
-.sheet__name{font-size:20px;font-weight:800;color:var(--c-dark);padding-right:36px;line-height:1.3}
+/* Шапка шторки: назва + хрестик в один flex-рядок,
+   хрестик оптично вирівняний по центру ПЕРШОГО рядка назви */
+.sheet__head{
+  display:flex;align-items:flex-start;gap:12px;
+  padding-top:4px;
+  touch-action:none;
+}
+.sheet__name{
+  flex:1 1 auto;min-width:0;
+  font-size:20px;font-weight:800;color:var(--c-dark);line-height:1.3;
+}
 .sheet__close{
-  position:absolute;
+  position:relative;
+  flex:0 0 34px;
   width:34px;height:34px;border-radius:50%;
+  margin-top:-4px;            /* (34px - 26px рядка) / 2 → центр у центр */
+  padding:0;border:0;
   background:var(--c-bg);
   color:var(--c-muted);
-  line-height:1;
+  line-height:0;
   display:flex;align-items:center;justify-content:center;
+  transition:background-color .15s ease,color .15s ease,transform .15s ease;
 }
-.sheet__close svg{width:16px;height:16px;stroke:currentColor;stroke-width:2.3;fill:none;stroke-linecap:round}
-.sheet__head{position:relative}
-.sheet__head .sheet__close{top:0;right:0}
+.sheet__close::after{content:'';position:absolute;inset:-7px;border-radius:50%} /* зона натискання 48px */
+.sheet__close:active{background:var(--c-border);color:var(--c-dark);transform:scale(.92)}
+.sheet__close svg{
+  display:block;width:16px;height:16px;
+  stroke:currentColor;stroke-width:2.3;fill:none;stroke-linecap:round;
+}
 .sheet__media{
   margin-top:10px;
   border-radius:var(--r-md);
@@ -1949,15 +1976,30 @@ $('#doneOk').addEventListener('click', function(){
 });
 
 /* ═══ BOTTOM SHEET ═══ */
-var sheet = $('#sheet'), sheetId = null;
+var sheet = $('#sheet');
+var sheetCard = sheet.querySelector('.sheet__card');
+var sheetId = null;
+var sheetTimer = null;
+var sheetClosing = false;
+var sheetDragY = 0;
+
+/* прибираємо всі інлайн-стилі, повертаючи керування CSS-класам */
+function sheetResetInline(){
+  sheetCard.style.transition = '';
+  sheetCard.style.transform = '';
+  sheet.style.transition = '';
+  sheet.style.backgroundColor = '';
+}
+
 function openSheet(id){
   var p = getProduct(id); sheetId = id;
   track('view_details', {id:id});
-  clearTimeout(sheetCloseTimer);
-  sheet.classList.remove('sheet--closing');
-  var sheetCardEl = sheet.querySelector('.sheet__card');
-  sheetCardEl.style.transform = '';
-  sheetCardEl.style.transition = '';
+  clearTimeout(sheetTimer);
+  sheetClosing = false;
+  sheetDragY = 0;
+  sheet.classList.remove('is-dragging');
+  sheetResetInline();
+
   $('#shName').textContent = p.name;
   var shMedia = $('#shMedia');
   shMedia.innerHTML = productImageHTML(p, 500);
@@ -1969,78 +2011,176 @@ function openSheet(id){
   $('#shOld').textContent = fmt(p.old)+' ₴';
   $('#shSave').textContent = '−'+disc(p)+'%';
   $('#shAdd').textContent = cart[id] ? '✓ Вже в посилці — додати ще' : 'Додати до замовлення';
+
+  sheetCard.scrollTop = 0;
   sheet.classList.add('show');
   document.body.style.overflow = 'hidden';
+  /* два кадри: перший — браузер фіксує стартовий стан (картка за екраном),
+     другий — вмикаємо .is-open, і вона плавно виїжджає знизу */
+  requestAnimationFrame(function(){
+    requestAnimationFrame(function(){ sheet.classList.add('is-open'); });
+  });
 }
-var sheetCloseTimer = null;
-function closeSheet(){
-  var sheetCardEl = sheet.querySelector('.sheet__card');
-  sheet.classList.add('sheet--closing');
-  sheetCardEl.style.transform = 'translateY(100%)';
-  clearTimeout(sheetCloseTimer);
-  sheetCloseTimer = setTimeout(function(){
+
+/* velocity — швидкість пальця в px/ms; чим різкіший змах, тим коротша анімація */
+function closeSheet(velocity){
+  if(sheetClosing || !sheet.classList.contains('show')) return;
+  sheetClosing = true;
+  sheet.classList.remove('is-dragging');
+
+  var h = sheetCard.offsetHeight || 1;
+  var rest = Math.max(h - Math.max(sheetDragY, 0), 1);
+  var v = (typeof velocity === 'number' && velocity > 0) ? velocity : 0;
+  var dur = v > 0.2 ? Math.min(Math.max(rest / v, 170), 380) : 340;
+
+  sheetCard.style.transition = 'transform '+dur+'ms cubic-bezier(.32,.72,0,1)';
+  sheetCard.style.transform = 'translate3d(0,100%,0)';
+  sheet.style.transition = 'background-color '+dur+'ms linear';
+  sheet.style.backgroundColor = 'rgba(28,26,23,0)';
+  sheet.classList.remove('is-open');
+
+  clearTimeout(sheetTimer);
+  sheetTimer = setTimeout(function(){
     sheet.classList.remove('show');
-    sheet.classList.remove('sheet--closing');
+    sheetResetInline();
+    sheetDragY = 0;
+    sheetClosing = false;
     document.body.style.overflow = '';
-    sheetCardEl.style.transform = '';
-    sheetCardEl.style.transition = '';
-  }, 330);
+  }, dur + 40);
 }
-$('#shClose').addEventListener('click', closeSheet);
-sheet.addEventListener('click', function(e){ if(e.target===sheet) closeSheet(); });
+
+$('#shClose').addEventListener('click', function(){ closeSheet(); });
+sheet.addEventListener('click', function(e){ if(e.target === sheet) closeSheet(); });
+document.addEventListener('keydown', function(e){
+  if(e.key === 'Escape' && sheet.classList.contains('show')) closeSheet();
+});
 $('#shAdd').addEventListener('click', function(){
   setQty(sheetId, (cart[sheetId]||0)+1);
   closeSheet();
 });
 
 /* ═══ СВАЙП ВНИЗ ДЛЯ ЗАКРИТТЯ ШТОРКИ ═══
-   Тягнемо за смужку-хватку або за заголовок; сама область з описом/
-   характеристиками лишається скролюваною як завжди. */
+   • тягнути можна за смужку-хватку, за заголовок, а також за будь-яке місце
+     картки, коли вона доскролена до самого верху (як у нативних шторках iOS);
+   • рух пальця віддається 1:1 без transition, кадри батчаться через rAF;
+   • фон затемнення світлішає пропорційно зсуву;
+   • на відпусканні враховується швидкість змаху: різкий флік закриває одразу,
+     повільний і короткий — м'яко відпружинює назад. */
 (function initSheetSwipe(){
-  var sheetCard = sheet.querySelector('.sheet__card');
-  var grab = sheet.querySelector('.sheet__grab');
-  var head = sheet.querySelector('.sheet__head');
-  var startY = 0, dy = 0, dragging = false;
-  var CLOSE_THRESHOLD = 90;
-  var UP_MAX = 46;        // м'яка межа підйому вгору (немає куди розкриватись далі)
-  var UP_RESISTANCE = 0.35;
+  var LOCK = 8;            // скільки px треба пройти, щоб визначити намір
+  var UP_MAX = 44;         // максимальний підйом вгору
+  var UP_RES = 0.32;       // "гумовий" опір вгору
+  var active = false, armed = false, locked = false;
+  var startY = 0, startX = 0, lastY = 0, lastT = 0, vel = 0;
+  var raf = 0, pendingY = 0;
 
-  function dampen(raw){
-    if(raw >= 0) return raw; // вниз — рухається 1:1 за пальцем
-    return Math.max(raw * UP_RESISTANCE, -UP_MAX); // вгору — з "гумовим" опором
+  function damp(raw){
+    return raw >= 0 ? raw : Math.max(raw * UP_RES, -UP_MAX);
   }
-  function onDown(e){
-    if(e.target.closest('.sheet__close')) return;
-    dragging = true;
-    startY = e.clientY;
-    sheetCard.style.transition = 'none'; // під час руху — без анімації, 1:1 за пальцем
-    try{ e.target.setPointerCapture(e.pointerId); }catch(err){}
+  function paint(){
+    raf = 0;
+    sheetDragY = pendingY;
+    sheetCard.style.transform = 'translate3d(0,'+sheetDragY.toFixed(2)+'px,0)';
+    var h = sheetCard.offsetHeight || 1;
+    var k = Math.max(0, Math.min(1, sheetDragY / h));
+    sheet.style.backgroundColor = 'rgba(28,26,23,'+(0.55 * (1 - k * 0.9)).toFixed(3)+')';
   }
-  function onMove(e){
-    if(!dragging) return;
-    dy = dampen(e.clientY - startY);
-    sheetCard.style.transform = 'translateY('+dy+'px)';
+  function schedule(y){
+    pendingY = y;
+    if(!raf) raf = requestAnimationFrame(paint);
   }
-  function onUp(){
-    if(!dragging) return;
-    dragging = false;
-    if(dy > CLOSE_THRESHOLD){
-      sheetCard.style.transition = ''; // стандартна плавна анімація закриття
-      closeSheet();
-    } else {
-      sheetCard.style.transition = 'transform .45s cubic-bezier(.34,1.35,.64,1)'; // м'який відскок назад
-      sheetCard.style.transform = '';
+  function begin(y){
+    active = true; locked = true;
+    startY = y; lastY = y; lastT = (window.performance ? performance.now() : Date.now());
+    vel = 0;
+    sheet.classList.add('is-dragging');
+    sheetCard.style.transition = 'none';
+    sheet.style.transition = 'none';
+  }
+  function move(y){
+    var now = (window.performance ? performance.now() : Date.now());
+    var dt = now - lastT;
+    if(dt >= 5){                                     // не рахуємо швидкість на суб-кадрових інтервалах
+      var raw = (y - lastY) / dt;
+      if(raw > 4) raw = 4; else if(raw < -4) raw = -4;
+      vel = 0.75 * raw + 0.25 * vel;                 // згладжена швидкість, px/ms
+      lastT = now; lastY = y;
     }
-    dy = 0;
+    schedule(damp(y - startY));
   }
-  [grab, head].forEach(function(el){
-    if(!el) return;
-    el.style.touchAction = 'none';
-    el.addEventListener('pointerdown', onDown);
+  function finish(){
+    if(!active) return;
+    active = false; armed = false; locked = false;
+    if(raf){ cancelAnimationFrame(raf); paint(); }
+    sheet.classList.remove('is-dragging');
+
+    var h = sheetCard.offsetHeight || 1;
+    var threshold = Math.min(120, h * 0.25);
+    if(sheetDragY > threshold || (vel > 0.45 && sheetDragY > 20)){
+      closeSheet(vel);
+    } else {
+      sheetCard.style.transition = 'transform .46s cubic-bezier(.22,1,.28,1)'; // м'який відскок
+      sheet.style.transition = 'background-color .3s ease';
+      sheetCard.style.transform = 'translate3d(0,0,0)';
+      sheet.style.backgroundColor = '';
+      sheetDragY = 0;
+      clearTimeout(sheetTimer);
+      sheetTimer = setTimeout(function(){ if(!sheetClosing) sheetResetInline(); }, 480);
+    }
+  }
+  function isInteractive(t){
+    return !!(t.closest('button, a, input, select, textarea, [data-plus], [data-minus]')
+              && !t.closest('.sheet__grab'));
+  }
+
+  /* — тач — */
+  sheetCard.addEventListener('touchstart', function(e){
+    if(sheetClosing || e.touches.length !== 1){ armed = false; return; }
+    var t = e.touches[0];
+    if(isInteractive(e.target)){ armed = false; return; }
+    startX = t.clientX; startY = t.clientY;
+    lastY = t.clientY; lastT = (window.performance ? performance.now() : Date.now());
+    vel = 0; locked = false;
+    var fromHandle = !!e.target.closest('.sheet__grab, .sheet__head');
+    armed = fromHandle || sheetCard.scrollTop <= 0;
+    if(fromHandle) begin(t.clientY);
+  }, {passive:true});
+
+  sheetCard.addEventListener('touchmove', function(e){
+    if(!armed || e.touches.length !== 1) return;
+    var t = e.touches[0];
+    if(!locked){
+      var dy = t.clientY - startY, dx = t.clientX - startX;
+      if(Math.abs(dy) < LOCK && Math.abs(dx) < LOCK) return;      // ще не зрозуміло
+      if(dy <= 0 || Math.abs(dx) > Math.abs(dy) || sheetCard.scrollTop > 0){
+        armed = false; return;                                    // це скрол — не заважаємо
+      }
+      begin(t.clientY);                                           // старт без ривка
+    }
+    e.preventDefault();
+    move(t.clientY);
+  }, {passive:false});
+
+  sheetCard.addEventListener('touchend', finish);
+  sheetCard.addEventListener('touchcancel', finish);
+
+  /* — миша (десктоп) — */
+  function onMouseMove(e){ if(active) move(e.clientY); }
+  function onMouseUp(){
+    window.removeEventListener('mousemove', onMouseMove);
+    window.removeEventListener('mouseup', onMouseUp);
+    finish();
+  }
+  function onMouseDown(e){
+    if(sheetClosing || e.button !== 0 || isInteractive(e.target)) return;
+    e.preventDefault();
+    begin(e.clientY);
+    window.addEventListener('mousemove', onMouseMove);
+    window.addEventListener('mouseup', onMouseUp);
+  }
+  [sheet.querySelector('.sheet__grab'), sheet.querySelector('.sheet__head')].forEach(function(el){
+    if(el) el.addEventListener('mousedown', onMouseDown);
   });
-  window.addEventListener('pointermove', onMove);
-  window.addEventListener('pointerup', onUp);
-  window.addEventListener('pointercancel', onUp);
 })();
 
 /* ═══ ТАЙМЕР 10 хв (sessionStorage — продовжує при перезаході) ═══ */
