@@ -118,28 +118,12 @@ button{font-family:inherit;cursor:pointer;border:none;background:none}
   margin:16px 0 6px;
   box-shadow:var(--shadow-card);
 }
-.hook__top{
-  display:flex;align-items:center;justify-content:flex-start;
-  gap:8px;flex-wrap:wrap;row-gap:8px;
-  margin-bottom:10px;
-}
-.hook__timer{
-  display:inline-flex;align-items:center;gap:6px;
-  padding:5px 11px 5px 9px;border-radius:100px;
-  background:var(--c-red-bg);color:var(--c-red);
-  font-size:var(--fs-2);font-weight:600;
-  font-variant-numeric:tabular-nums;
-  white-space:nowrap;
-}
-.hook__timer svg{width:14px;height:14px;flex:none;stroke:currentColor;stroke-width:2;fill:none;stroke-linecap:round}
-.hook__timer b{font-weight:800;letter-spacing:.01em}
-.hook__timer-lbl{font-size:var(--fs-1);font-weight:600;opacity:.8}
 .hook__badge{
   display:inline-block;
   background:var(--c-red);color:#fff;
   font-size:var(--fs-1);font-weight:600;letter-spacing:.04em;
   padding:4px 10px;border-radius:6px;
-  margin-bottom:0;
+  margin-bottom:10px;
 }
   background:var(--c-red);color:#fff;
   font-size:var(--fs-1);font-weight:800;letter-spacing:.04em;
@@ -1096,14 +1080,7 @@ body{background:var(--c-bg)}
 
   <!-- ═══ HOOK: ЧОМУ ДОДАТИ ЗАРАЗ ═══ -->
   <div class="hook">
-    <div class="hook__top">
-      <span class="hook__badge">ТІЛЬКИ НА ЦІЙ СТОРІНЦІ</span>
-      <span class="hook__timer" id="timerbar">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13.5" r="8"/><path d="M12 9.8v3.7l2.4 1.4M9.2 2.6h5.6"/></svg>
-        <b><span id="tMin">10</span>:<span id="tSec">00</span></b>
-        <span class="hook__timer-lbl">до кінця знижок</span>
-      </span>
-    </div>
+    <span class="hook__badge">ТІЛЬКИ НА ЦІЙ СТОРІНЦІ</span>
     <div class="hook__title">Поки збираємо посилку — додайте ще товар <em>без доплати за доставку</em></div>
     <div class="hook__list">
       <div class="hook__item"><svg class="ic"><use href="#i-box"/></svg><div>Приїдуть <b>в одній посилці</b> з вашим замовленням</div></div>
@@ -1128,7 +1105,7 @@ body{background:var(--c-bg)}
     <div class="sec-head__title">Оберіть свої товари</div>
     <div class="sec-head__hint" id="stockHint">
       <svg class="ic"><use href="#i-clock"/></svg>
-      Знижки ще <b><span id="tMin2">10</span>:<span id="tSec2">00</span></b>
+      Знижки ще <b><span id="tMin">10</span>:<span id="tSec">00</span></b>
     </div>
   </div>
 
@@ -2083,18 +2060,14 @@ var KEY = 'lt_xsell_deadline';
 var deadline = sessionStorage.getItem(KEY);
 if(!deadline){ deadline = Date.now() + DURATION*1000; sessionStorage.setItem(KEY, deadline); }
 deadline = +deadline;
-var timerbar = $('#timerbar');
 var stockHint = $('#stockHint');
 function tick(){
   var left = Math.max(0, Math.floor((deadline - Date.now())/1000));
-  var mm = ('0'+Math.floor(left/60)).slice(-2), ss = ('0'+left%60).slice(-2);
-  /* обидва індикатори читають один і той самий дедлайн, тому не розходяться */
-  $('#tMin').textContent = mm;  $('#tSec').textContent = ss;
-  var m2 = $('#tMin2'); if(m2){ m2.textContent = mm; $('#tSec2').textContent = ss; }
+  $('#tMin').textContent = ('0'+Math.floor(left/60)).slice(-2);
+  $('#tSec').textContent = ('0'+left%60).slice(-2);
   if(left>0){ setTimeout(tick, 1000); }
   else {
-    /* час вийшов — чесно ховаємо таймер, знижки на сторінці лишаються активними */
-    timerbar.style.display = 'none';
+    /* час вийшов — прибираємо лічильник, знижки на сторінці лишаються активними */
     if(stockHint) stockHint.textContent = 'Знижки діють зараз';
   }
 }
